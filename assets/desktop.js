@@ -8,7 +8,6 @@
     return b;
   }
   const two=i=>String(i).padStart(2,'0');
-  const cover=$('.cover');
   const destinations=all('#nav ul a[href^="#"]').map(a=>[document.querySelector(a.hash),a.textContent]).filter(([el])=>el);
   destinations.unshift([$('#top'),'첫 화면']);
   const menu=make('dialog','desk-jump');
@@ -42,9 +41,8 @@
     const next=forward?coords.findIndex(y=>y>110):coords.findLastIndex(y=>y<35);
     if(next>=0){e.preventDefault();move(next)}
   });
-  const slides=cover ? all('.cover img').map((im,i)=>[im.src,all('.views button')[i].textContent,im.alt])
-    : all('.detail').map(el=>[el.querySelector('img').src,el.querySelector('h3').textContent,el.querySelector('p').textContent]);
-  if(cover) slides.push(['assets/process.webp','설계 과정','Rhino에서 본 부스 입구와 실내 구조']);
+  if(!$('.structure')) return;
+  const slides=all('.detail').map(el=>[el.querySelector('img').src,el.querySelector('h3').textContent,el.querySelector('p').textContent]);
   const viewer=make('dialog','desk-view');
   viewer.setAttribute('aria-label','프로젝트 사진 확대');
   const top=make('div','desk-tools'), stage=make('div','desk-stage'), pic=make('img','desk-pic'), caption=make('div','desk-caption');
@@ -95,31 +93,6 @@
   };
   stage.onpointercancel=()=>grab=null;viewer.onclose=()=>grab=null;
   addEventListener('resize',()=>{if(viewer.open)paint()});
-  if(cover){
-    const tabs=all('.views button'), current=()=>tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true');
-    const choose=i=>tabs[(i+tabs.length)%tabs.length].click();
-    const fig=cover.parentNode;fig.classList.add('desk-gallery');
-    const bar=make('div','desk-overlay');
-    bar.append(button('←',()=>choose(current()-1),'이전 사진'),button('→',()=>choose(current()+1),'다음 사진'),button('확대 ↗',()=>open(current())));
-    fig.append(bar);
-    const process=button('설계도 보기 ↗',()=>open(3));process.classList.add('desk-process');$('.views').append(process);
-    $('.feature').onkeydown=e=>{
-      if(['ArrowLeft','ArrowRight'].includes(e.key)){
-        e.preventDefault();choose(current()+(e.key==='ArrowLeft'?-1:1));
-        if(tabs.includes(e.target))tabs[current()].focus();
-      }
-    };
-    let start,skip=false;
-    cover.ondragstart=e=>e.preventDefault();
-    cover.onpointerdown=e=>{if(!e.button){skip=false;start=e.clientX;cover.setPointerCapture(e.pointerId)}};
-    cover.onpointerup=e=>{
-      if(start!=null&&Math.abs(e.clientX-start)>36){skip=true;choose(current()+(e.clientX<start?1:-1))}
-      start=null;
-    };
-    cover.onpointercancel=()=>start=null;
-    cover.onclick=e=>{if(skip&&e.detail)e.preventDefault();skip=false};
-    return;
-  }
   all('.detail figure').forEach((fig,i)=>{
     const b=button('↗',()=>open(i),slides[i][1]+' 확대');b.classList.add('desk-detail');fig.append(b);
   });

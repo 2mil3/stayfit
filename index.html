@@ -6,7 +6,7 @@
 <title>이민규 — Product Communication Design</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=1213h">
-<link rel="stylesheet" href="assets/refine.css">
+<link rel="stylesheet" href="assets/refine.css?v=poster1">
 <link rel="stylesheet" href="assets/desktop.css">
 </head>
 <body>
@@ -27,22 +27,23 @@
 
 <section class="wrap" id="works">
   <p class="eyebrow" style="margin-bottom:18px">Works</p>
-  <article class="feature reveal">
-    <figure><a class="cover" href="stayfit.html" aria-label="Stay & Fit 프로젝트 열기">
-<img src="assets/hero_A.jpg" alt="매장 한가운데 놓인 오크 미닫이문 피팅룸" fetchpriority="high">
-<img src="assets/inside.webp" alt="거울 옆 교환함에 코트가 걸린 피팅룸 내부" loading="lazy">
-<img src="assets/hero_B.jpg" alt="벽과 교환함을 펼쳐 본 부스 분해도" loading="lazy">
-</a></figure>
-    <div class="feature-info">
-      <span class="no">01 · 2026</span>
-      <h3><a href="stayfit.html">Stay &amp; Fit</a></h3><div class="views" role="group" aria-label="프로젝트 사진 선택">
-<button aria-pressed="true">외관</button><button aria-pressed="false">실내</button><button aria-pressed="false">구조</button>
-</div>
-      <p id="caption" aria-live="polite">옷이 찾아오는 피팅룸.</p>
-      <a class="go" href="stayfit.html">프로젝트 보기 →</a>
+  <a class="poster reveal" href="stayfit.html" aria-label="Stay &amp; Fit 프로젝트 열기" aria-describedby="poster-help" draggable="false">
+    <div class="poster-title"><h2>Stay &amp; Fit <span aria-hidden="true">↗</span></h2><span>2026</span></div>
+    <div class="poster-frame">
+      <div class="poster-images">
+        <img class="current" src="assets/hero_A.jpg" data-label="외관" alt="매장 안의 오크 미닫이문 피팅룸" fetchpriority="high">
+        <img src="assets/inside.webp" data-label="실내" alt="거울 옆에 교환함이 있는 피팅룸 내부" aria-hidden="true">
+        <img src="assets/hero_B.jpg" data-label="분해도" alt="벽과 교환함을 펼쳐 본 부스" aria-hidden="true">
+        <img src="assets/process.webp" data-label="설계도" alt="Rhino로 설계한 입구와 실내 구조" aria-hidden="true">
+      </div>
+      <span class="poster-follow" aria-hidden="true">View Project ↗</span>
     </div>
-  </article>
-  <!-- 다음 프로젝트가 생기면 여기에 .feature 를 하나 더 추가 -->
+    <div class="poster-foot" aria-live="polite" aria-atomic="true">
+      <span class="poster-label">외관</span><span class="poster-track" aria-hidden="true"></span>
+      <span class="poster-count">01 / 04</span>
+    </div>
+  </a>
+  <span id="poster-help">마우스를 좌우로 움직이거나 방향키로 사진을 살펴보세요. Enter 키로 프로젝트를 엽니다.</span>
 </section>
 
 <section class="block wrap" id="about">
@@ -69,6 +70,6 @@
 
 <div class="float-preview" id="floatPreview" aria-hidden="true"><img alt=""></div>
 <script src="assets/site.js?v=1208a"></script>
-<script src="assets/edition.js?v=1214a"></script><script src="assets/desktop.js"></script>
+<script src="assets/edition.js?v=poster1"></script><script src="assets/desktop.js?v=poster1"></script>
 </body>
 </html>
