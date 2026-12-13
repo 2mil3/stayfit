@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay &amp; Fit — 손님은 머물고, 옷이 움직이는 피팅룸</title>
+<meta name="description" content="SPA 매장을 위한 스마트 피팅룸 시스템. 방을 나가지 않고 입어 보고, 바꾸고, 결제까지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1213h">
+<link rel="stylesheet" href="assets/callouts.css?v=1211a">
+<link rel="stylesheet" href="assets/sf.css?v=1213k">
+<meta name="theme-color" content="#14110f">
+</head>
+<body class="sf">
+<div class="progress" id="progress"></div>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html">← Works</a>
+  <ul>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#lock">Interlock</a></li>
+    <li><a href="#try">Try it</a></li>
+    <li><a href="#proof">Proof</a></li>
+    <li><a href="#details">Details</a></li>
+  </ul>
+</nav>
+
+<!-- 1. HERO -->
+<header class="hero" id="top">
+  <img src="assets/hero_A.jpg" alt="저녁 매장 안의 Stay &amp; Fit 피팅룸 부스 외관. 오크 미닫이문이 반쯤 열려 있고 문 위 레일에 흰 조명이 켜져 있다">
+  <div class="copy">
+    <p class="eyebrow">Smart fitting room for SPA stores · 2026</p>
+    <h1>STAY<br>&amp; FIT</h1>
+    <div class="bar"></div>
+    <p class="lead">Customers stay. Garments move.</p>
+    <p class="lead-ko">손님은 피팅룸에 머물고, 옷이 대신 움직입니다.</p>
+    <a class="cta" href="#try">피팅룸 사용해 보기 <span aria-hidden="true">↓</span></a>
+    <a class="cta" href="scene.html" style="margin-left:12px">스크롤로 부스 열어 보기 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+
+<!-- 1b. PROJECT FACTS -->
+<section class="facts" aria-label="프로젝트 개요">
+  <dl class="wrap">
+    <div><dt>Project</dt><dd>개인 프로젝트 · 2026</dd></div>
+    <div><dt>Scope</dt><dd>서비스 · 제품 · 공간 · UI</dd></div>
+    <div><dt>Room</dt><dd>내부 1,500 × 1,500 mm</dd></div>
+    <div><dt>Tools</dt><dd>Rhino · Blender · 생성형 AI</dd></div>
+  </dl>
+</section>
+
+<!-- 2. PROBLEM -->
+<section class="block" id="problem">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Problem</p>
+      <h2>입어 보는 시간보다<br>오가는 시간이 더 깁니다</h2>
+    </div>
+    <div class="problems">
+      <article class="problem reveal">
+        <figure><span class="n">01</span><img src="assets/img/problem_1.jpg" alt="옷을 한 아름 든 손님이 매장 통로에 서 있다" loading="lazy"></figure>
+        <h3>옷을 한 아름 들고 매장을 돕니다</h3><p>Carrying an armful of clothes</p>
+      </article>
+      <article class="problem reveal">
+        <figure><span class="n">02</span><img src="assets/img/problem_2.jpg" alt="피팅룸 앞에 손님들이 줄을 서 있다" loading="lazy"></figure>
+        <h3>피팅룸 앞에서 줄을 섭니다</h3><p>Queueing for a fitting room</p>
+      </article>
+      <article class="problem reveal">
+        <figure><span class="n">03</span><img src="assets/img/problem_3.jpg" alt="손님이 피팅룸 밖으로 나와 직원에게 다른 사이즈를 묻는다" loading="lazy"></figure>
+        <h3>사이즈가 안 맞으면 입은 채 나옵니다</h3><p>Stepping out to ask for another size</p>
+      </article>
+      <article class="problem reveal">
+        <figure><span class="n">04</span><img src="assets/img/problem_4.jpg" alt="계산대 앞 긴 줄에 손님이 서 있다" loading="lazy"></figure>
+        <h3>계산대에서 또 줄을 섭니다</h3><p>Queueing again to pay</p>
+      </article>
+    </div>
+    <div class="statement reveal">
+      <h2>옷을 바꾸고 결제할 때마다, <span class="red">피팅의 흐름</span>이 끊깁니다.</h2>
+      <p>Exchanging sizes and queueing to pay interrupt the fitting experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CONCEPT / STRUCTURE EXPLORER -->
+<section class="block concept" id="concept">
+  <div class="wrap">
+    <div class="concept-big reveal">
+      <p class="eyebrow">Concept</p>
+      <h2>Customers stay.<br><span class="red">Garments move.</span></h2>
+      <p>손님은 방에 머물고, 옷은 방 뒤의 직원 통로와 양방향 교환함으로 움직입니다.</p>
+    </div>
+    <figure class="sf-fig reveal">
+      <img src="assets/hero_B.jpg?v=1213a" alt="피팅룸 부스를 분해한 모형 사진. 가운데 벽과 오크 교환함, 둘레에 분리된 벽과 문이 떠 있다" loading="lazy">
+      <figcaption>부스를 분해해 본 모형. 가운데 벽에 교환함이 붙어 있습니다.</figcaption>
+    </figure>
+    <div class="plan reveal" id="plan">
+      <img src="assets/img/plan.jpg?v=1213c" alt="피팅룸 한 칸과 뒤쪽 직원 통로, 두 공간 사이 벽의 양방향 교환함을 보여 주는 3D 단면 투시도. 빨간 선은 직원이 통로에서 가져온 옷이 교환함을 지나 방 안의 손님에게 가는 길">
+      <button class="spot" style="left:36%;top:80.5%" data-card="c1" aria-expanded="false" aria-label="입구 QR 리더">1</button>
+      <button class="spot" style="left:37%;top:56%" data-card="c2" aria-expanded="false" aria-label="피팅룸">2</button>
+      <button class="spot" style="left:56.5%;top:32%" data-card="c3" aria-expanded="false" aria-label="양방향 교환함">3</button>
+      <button class="spot" style="left:69%;top:46%" data-card="c4" aria-expanded="false" aria-label="직원 통로">4</button>
+      <div class="spot-card" id="c1"><h4>입구 QR 리더</h4><span class="en">Entry QR reader</span>앱에 온 입장 QR을 문 옆 리더기에 대면 예약한 방의 문이 열립니다.</div>
+      <div class="spot-card" id="c2"><h4>피팅룸</h4><span class="en">Fitting room</span>손님은 들어온 뒤 결제까지 방을 나가지 않습니다. 스마트 거울로 사이즈를 바꾸고, 거울 옆 단말로 결제합니다.</div>
+      <div class="spot-card" id="c3"><h4>양방향 교환함</h4><span class="en">Two-way cabinet</span>한쪽 롤 셔터가 닫히고 잠겨야 반대쪽 셔터가 열립니다. 직원과 손님이 마주치지 않고 옷을 주고받습니다.</div>
+      <div class="spot-card" id="c4"><h4>직원 통로</h4><span class="en">Staff corridor</span>방 뒤쪽 통로에서 직원이 요청받은 사이즈를 교환함에 넣고, 입어 본 옷을 회수합니다. 빨간 선이 옷이 손님에게 가는 길입니다.</div>
+    </div>
+    <p class="plan-hint">번호를 눌러 각 공간의 역할을 확인해 보세요.</p>
+  </div>
+</section>
+
+<!-- 3b. INTERLOCK TOY -->
+<section class="block lock" id="lock">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Interlock</p>
+      <h2>한쪽이 닫히고 잠겨야,<br>반대쪽이 열립니다</h2>
+      <p>직접 눌러 보세요. 직원과 손님은 교환함 앞에서 마주치지 않습니다.</p>
+    </div>
+    <div class="lk" id="lk">
+      <div class="lk-view empty">
+        <img class="lk-photo" src="assets/scene/photo.webp" alt="교환함 안에 도착한 캐멀 롱코트와 파란 도착 표시등" width="810" height="1080" loading="lazy">
+        <span class="lk-led" id="lkLed" aria-hidden="true"></span>
+        <div class="lk-empty"><b>비어 있어요</b><span>직원이 아직 옷을 넣지 않았어요</span></div>
+        <div class="lk-shutter" aria-hidden="true"></div>
+      </div>
+      <div class="lk-side">
+        <div class="lk-map" aria-hidden="true">
+          <div class="lk-zone"><b>직원 통로</b>벽 뒤</div>
+          <div class="lk-cab"><i class="lk-bar s" id="barS"></i><i class="lk-bar g" id="barG"></i><i class="lk-dot" id="lkDot"></i></div>
+          <div class="lk-zone"><b>피팅룸</b>손님</div>
+        </div>
+        <div class="lk-chips" aria-live="polite">
+          <div class="lk-chip" id="cStaff"></div><div class="lk-chip" id="cGuest"></div><div class="lk-chip" id="cLamp"></div>
+        </div>
+        <div class="lk-btns">
+          <button class="lk-btn" id="bPut" type="button">직원이 옷 넣기</button>
+          <button class="lk-btn ghost" id="bStaff" type="button">직원 쪽 셔터 닫기</button>
+          <button class="lk-btn ghost" id="bGuest" type="button">피팅룸 쪽 셔터 열기</button>
+          <button class="lk-btn" id="bTake" type="button">손님이 옷 꺼내기</button>
+          <button class="lk-btn ghost" id="bReset" type="button" hidden>처음부터</button>
+        </div>
+        <p class="lk-msg" id="lkMsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SIMULATOR -->
+<section class="block sim" id="try">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Try it</p>
+      <h2>피팅룸을 직접 사용해 보세요</h2>
+      <p>버튼을 눌러 예약부터 수령까지, 손님의 일곱 단계를 따라가 봅니다.</p>
+      <button class="btn red fs-start" id="fsStart" type="button">전체화면으로 체험하기 ⛶</button>
+    </div>
+  </div>
+    <!-- PC(가로 화면): 화면을 꽉 채우는 몰입형. 스크롤로 닿으면 화면에 맞춰 붙는다 -->
+    <!-- PC: 체험 화면이 위에 닿으면 잠깐 고정(sticky)되고, 근처에서 멈추면 브라우저 스냅으로 화면에 딱 맞춘다 -->
+    <div class="sim-pin" id="simPin">
+    <div class="sim-app" id="simApp">
+    <div class="stepper" id="stepper" role="tablist" aria-label="사용 단계"></div>
+    <div class="sim-shell">
+      <div class="stage" id="stage">
+        <!-- 손님 시점(1인칭). 각 장면의 data-out은 "밖에서 보기" 3인칭 컷 -->
+        <div class="scene" data-step="0" data-out="assets/img/step1_kiosk.jpg?v=1213a">
+          <img class="pov on" data-v="a" src="assets/img/pov1_kiosk_scan.jpg" alt="손님 시점: 키오스크 패드에 니트 태그를 댄다">
+          <img class="pov" data-v="b" src="assets/img/pov1_kiosk_booked.jpg" alt="손님 시점: 키오스크에 예약 접수 화면이 뜬다" loading="lazy"></div>
+        <div class="scene" data-step="1" data-out="assets/img/step2_phone.jpg">
+          <img class="pov on" data-v="a" src="assets/img/pov2_phone_wait.jpg" alt="손님 시점: 휴대폰에 대기 중 화면" loading="lazy">
+          <img class="pov" data-v="b" src="assets/img/pov2_phone_entry.jpg" alt="손님 시점: 휴대폰에 A2 입장 알림과 입장 QR" loading="lazy"></div>
+        <div class="scene" data-step="2" data-out="assets/img/step3_entry.jpg">
+          <video class="clip" src="assets/video/pov/s3_entry.mp4?v=1213n" poster="assets/video/pov/s3_entry_first.jpg?v=1213n" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="3" data-out="assets/img/out_mirror.jpg?v=1213j">
+          <video class="clip" src="assets/video/pov/s4_mirror.mp4?v=1213w" poster="assets/video/pov/s4_mirror_first.jpg?v=1213w" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="4">
+          <video class="clip pov on" data-v="hang" src="assets/video/pov/s5_hang.mp4?v=1213p" poster="assets/video/pov/s5_hang_first.jpg?v=1213p" muted playsinline preload="none"></video>
+          <div class="cabinet pov" data-v="cab"><div class="cab-view" id="cabView">
+            <img src="assets/img/cab_staff.jpg?v=1213b" data-s="staff" alt="벽 너머 직원 통로에서 본 교환함. 직원 쪽 셔터가 올라가 있고 캐멀 코트와 L 니트가 걸려 있다" class="on" loading="lazy">
+            <img src="assets/img/cab_closed.jpg" data-s="closed" alt="양쪽 셔터가 닫히고 도착등이 켜진 교환함" loading="lazy">
+            <div class="cab-labels"><span>← 직원 통로</span><span>피팅룸 →</span></div>
+          </div></div>
+          <video class="clip pov" data-v="take" src="assets/video/pov/s5_take.mp4?v=1213p" poster="assets/video/pov/s5_take_first.jpg?v=1213p" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="5" data-out="assets/img/out_pay.jpg?v=1213j">
+          <video class="clip" src="assets/video/pov/s6_pay.mp4?v=1213w" poster="assets/video/pov/s6_pay_first.jpg?v=1213w" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="6" data-out="assets/img/step7_pickup.jpg">
+          <img class="pov on" src="assets/img/pov7_counter.jpg" alt="손님 시점: 수령 카운터에서 직원이 쇼핑백을 건넨다" loading="lazy">
+          <div class="phone-card" id="qrCard"><img src="assets/img/ui_pickup_qr.jpg" alt="앱의 수령 QR 화면" loading="lazy"></div></div>
+        <img class="outside" id="outside" alt="밖에서 본 같은 단계" hidden>
+        <span class="view-tag" id="viewTag">손님 시점</span>
+        <button class="view-toggle" id="viewToggle" type="button" aria-pressed="false">밖에서 보기</button>
+        <button class="fs-toggle" id="fsToggle" type="button" aria-label="전체화면">⛶ 전체화면</button>
+      </div>
+      <div class="panel" id="panel" aria-live="polite">
+        <p class="k" id="pK"></p>
+        <h3 id="pTitle"></h3>
+        <p class="desc" id="pDesc"></p>
+        <p class="hint" id="pHint"></p>
+        <div class="actions" id="pActions"></div>
+        <div class="status" id="cabStatus" hidden>
+          <div id="stStaff">직원 쪽 셔터<b>열림</b></div>
+          <div id="stGuest" class="locked">피팅룸 쪽 셔터<b>잠김</b></div>
+          <div id="stLamp" class="lamp">도착등<b>꺼짐</b></div>
+        </div>
+        <div class="toast" id="toast"></div>
+        <div class="next-row">
+          <button class="btn ghost" id="prev">← 이전</button>
+          <button class="btn red" id="next" disabled>다음 단계 →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <span class="sim-pin-end" aria-hidden="true"></span>
+    </div>
+</section>
+
+<!-- 5. WATCH -->
+<section class="block watch" id="watch">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Watch</p>
+      <h2>15초로 보는 한 번의 피팅</h2>
+      <p>손님의 시선으로 따라간 예약부터 수령까지</p>
+    </div>
+    <div class="video-frame reveal">
+      <video src="assets/video/pov_15s.mp4?v=1213w" poster="assets/img/pov_poster.jpg?v=1213w" controls muted playsinline preload="none"></video>
+    </div>
+    <p class="video-note">AI 생성 영상·이미지(Kling)를 편집한 시나리오 영상입니다. 거울 화면 글자는 합성했습니다.</p>
+  </div>
+</section>
+
+<!-- 5b. MODEL = PHOTO -->
+<section class="block proof" id="proof">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Proof</p>
+      <h2>3D 모델과 같은 방입니다</h2>
+      <p>선을 좌우로 끌어 보세요. 왼쪽은 Rhino 모델 렌더, 오른쪽은 질감을 입힌 이미지입니다.</p>
+    </div>
+    <div class="pf-tabs" role="tablist" aria-label="비교할 장면">
+      <button class="pf-tab" role="tab" aria-selected="true" data-k="A" type="button">외관</button>
+      <button class="pf-tab" role="tab" aria-selected="false" data-k="B" type="button">분해도</button>
+      <button class="pf-tab" role="tab" aria-selected="false" data-k="C" type="button">낮은 시점</button>
+    </div>
+    <div class="pf" id="pf">
+      <img class="pf-photo" src="assets/photo_A.jpg" alt="질감을 입힌 부스 외관 이미지" loading="lazy">
+      <img class="pf-model" src="assets/model_A.jpg" alt="같은 시점의 Rhino 모델 렌더" loading="lazy">
+      <span class="pf-tag l">3D MODEL</span><span class="pf-tag r">PHOTO (AI)</span>
+      <input type="range" min="0" max="100" value="50" aria-label="모델과 이미지 비교 위치">
+      <i class="pf-line"></i><i class="pf-knob" aria-hidden="true">↔</i>
+    </div>
+    <div class="pf-note"><span id="pfNote"><b>외관</b> · 맞춰 볼 곳: 문 위 레일과 조명, 손잡이, 오른쪽 QR 리더기의 위치</span>
+      <span>이미지는 AI로 질감을 입힌 것이고, 구조는 모델에 맞춰 두었습니다.</span></div>
+  </div>
+</section>
+
+<!-- 6. DETAILS -->
+<section class="block" id="details">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Details</p>
+      <h2>방 안에서 끝나도록,<br>세 가지를 한곳에</h2>
+    </div>
+    <div class="details">
+      <article class="detail reveal"><figure><img src="assets/img/detail_cabinet.jpg" alt="양방향 교환함 내부. 걸이봉이 천판에 붙은 두 끝 브래킷에 걸려 있다" loading="lazy"></figure>
+        <h3>양방향 교환함 · 천판에 건 걸이봉</h3><p>옷이 도착하면 교환함 옆 표시등이 파랗게 켜집니다.</p></article>
+      <article class="detail reveal"><figure><img src="assets/img/detail_mirror.jpg" alt="스마트 거울에서 L 사이즈를 누르는 손님" loading="lazy"></figure>
+        <h3>스마트 거울 UI</h3><p>입은 옷을 인식하고, 다른 사이즈를 한 번에 요청합니다.</p></article>
+      <article class="detail reveal"><figure><img src="assets/img/detail_terminal.jpg" alt="거울 왼쪽 선반 위의 결제 단말" loading="lazy"></figure>
+        <h3>거울 왼쪽 선반의 결제 단말</h3><p>계산대 줄 없이 방 안에서 결제합니다.</p></article>
+    </div>
+    <div class="materials">
+      <div class="mat reveal"><img src="assets/img/mat_oak.jpg" alt=""><b>오크 무늬목</b><span>Oak veneer</span></div>
+      <div class="mat reveal"><img src="assets/img/mat_fabric.jpg" alt=""><b>패브릭 흡음 패널</b><span>Fabric acoustic panel</span></div>
+      <div class="mat reveal"><img src="assets/img/mat_terrazzo.jpg" alt=""><b>테라조 바닥</b><span>Terrazzo floor</span></div>
+      <div class="mat reveal"><img src="assets/img/mat_steel.jpg" alt=""><b>헤어라인 스테인리스</b><span>Brushed stainless</span></div>
+      <div class="mat reveal"><img src="assets/img/mat_black.jpg" alt=""><b>블랙 분체도장</b><span>Black powder coat</span></div>
+      <div class="mat reveal"><img src="assets/img/mat_blue.jpg" alt=""><b>도착 표시등</b><span>Arrival light</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CLOSING -->
+<section class="closing">
+  <img src="assets/img/closing.jpg?v=1213b" alt="쇼핑백을 들고 걸어가는 손님, 옆에는 피팅룸 부스와 수령 카운터" loading="lazy">
+  <div class="copy">
+    <h2>Customers stay.<br>Garments move.</h2>
+    <p>출구에서 받은 쇼핑백 하나를 들고 나갑니다.</p>
+  </div>
+</section>
+<footer class="credits">
+  <div class="wrap">
+    <dl>
+      <dt>작업</dt><dd>이민규 · 개인 프로젝트 · 2026</dd>
+      <dt>도구</dt><dd>Rhino · Blender (Cycles) · KeyShot 11 · Python</dd>
+      <dt>AI 사용</dt><dd>Claude Code · Codex · Antigravity: 모델링·렌더 보조, UI 합성, 보드·웹사이트 제작<br>
+        Gemini · Vizcom: 재질·조명 및 인물·배경 보정<br>
+        Google Flow · Kling 4.0: 수령 장면 제작<br>
+        Kling 4.0: 1인칭 단계별 영상과 15초 시나리오 영상 제작<br>
+        Kling Image 4.0: Problem·Concept 장면, 교환함 단면, Final Design 대표·교환함·단말, 결제·수령·마무리 장면, 체험 섹션 1인칭 키오스크·알림·수령 장면 이미지 생성<br>
+        ‘밖에서 보기’ 4·6단계는 3D 모델 렌더를 Kling Image 4.0으로 실사 변환</dd>
+    </dl>
+    <div class="foot-links">
+      <a class="btn ghost" href="index.html">← 다른 작업 보기</a>
+      <!-- Behance 게시 후 주소를 넣고 주석 풀기: <a class="btn" href="" id="behanceLink">Behance에서 과정 보기</a> -->
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js?v=1211a"></script>
+<script src="assets/callouts.js?v=1213t"></script>
+<script src="assets/simulator.js?v=1211a"></script>
+<script src="assets/sf.js?v=1211a"></script>
+</body>
+</html>

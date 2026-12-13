@@ -1,0 +1,98 @@
+/* 체험 시뮬레이터 핫스팟(설명 점) + 설명 카드 */
+.callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.stage.out .callouts { opacity: 0; visibility: hidden; }
+
+/* 점: 가운데는 밝고 바깥으로 갈수록 투명해지는 그라데이션 */
+.hs-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  background: radial-gradient(circle,
+    #fff 0 13%,
+    rgba(255, 255, 255, .7) 19%,
+    rgba(40, 38, 36, .32) 30%,
+    rgba(40, 38, 36, .14) 48%,
+    rgba(40, 38, 36, 0) 70%);
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .35));
+  opacity: 0;
+  transform: translate3d(var(--x), var(--y), 0) scale(.4);
+  transition: opacity .25s ease var(--delay, 0ms), transform .3s cubic-bezier(.2, .9, .3, 1.2) var(--delay, 0ms);
+  -webkit-tap-highlight-color: transparent;
+}
+.callouts.co-show .hs-dot { opacity: .85; transform: translate3d(var(--x), var(--y), 0) scale(1); }
+.callouts.co-show .hs-dot:hover,
+.callouts.co-show .hs-dot.open { opacity: 1; transform: translate3d(var(--x), var(--y), 0) scale(1.12); }
+.hs-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* 퍼지는 고리 */
+.hs-dot::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .85);
+  animation: hs-ring 2.6s cubic-bezier(.2, .6, .3, 1) infinite;
+  pointer-events: none;
+}
+
+/* 행동할 수 있는 점: 빨간 그라데이션 + 더 또렷한 고리 */
+.hs-dot.act {
+  background: radial-gradient(circle,
+    #fff 0 12%,
+    #ff3341 18%,
+    rgba(230, 0, 18, .55) 30%,
+    rgba(230, 0, 18, .22) 48%,
+    rgba(230, 0, 18, 0) 70%);
+}
+.callouts.co-show .hs-dot.act { opacity: 1; }
+.hs-dot.act::after { border-color: #ff3341; animation-duration: 1.8s; }
+.hs-dot.open::after { animation: none; opacity: 0; }
+
+@keyframes hs-ring {
+  0% { transform: scale(.7); opacity: .8; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* 설명 카드 */
+.hs-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(300px, calc(100% - 32px));
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(20, 19, 18, .66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .3);
+  color: #fff;
+  word-break: keep-all;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translate3d(calc(var(--x) - 8px), var(--y), 0);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
+}
+.hs-card.from-left { transform: translate3d(calc(var(--x) + 8px), var(--y), 0); }
+.hs-card.show { opacity: 1; transform: translate3d(var(--x), var(--y), 0); }
+.hs-t { font-size: clamp(15px, 1vw, 19px); font-weight: 700; line-height: 1.35; }
+.hs-d { margin-top: 3px; font-size: clamp(13px, .82vw, 15px); line-height: 1.45; color: rgba(255, 255, 255, .8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-dot, .hs-card { transition: none !important; }
+  .hs-dot::after { animation: none !important; opacity: 0; }
+}

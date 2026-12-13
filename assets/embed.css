@@ -1,0 +1,13 @@
+/* simulator.html (Embed용) 전용 */
+body.embed { background: #0f0e0d; }
+body.embed .sim-app { margin-block: 0; }
+/* PC·가로: iframe 화면을 꽉 채움 (style.css 의 몰입형 규칙 그대로 사용) */
+@media (min-width: 961px) and (orientation: landscape) {
+  html, body.embed { height: 100%; overflow: hidden; }
+  body.embed .sim-app { height: 100vh; min-height: 0; }
+}
+/* 태블릿·휴대폰: 기존 세로 배치, 흰 바탕 */
+@media not all and (min-width: 961px) and (orientation: landscape) {
+  body.embed { background: #fff; padding: 16px 0 24px; }
+  body.embed .sim-app { width: calc(100% - 32px); }
+}

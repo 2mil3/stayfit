@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay &amp; Fit — 피팅룸 사용해 보기</title>
+<meta name="description" content="SPA 매장을 위한 스마트 피팅룸 시스템. 방을 나가지 않고 입어 보고, 바꾸고, 결제까지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1213a">
+<link rel="stylesheet" href="assets/callouts.css?v=1208a">
+<link rel="stylesheet" href="assets/embed.css?v=1208a">
+</head>
+<!-- Framer 등 다른 페이지에 Embed(iframe)로 넣기 위한 체험 시뮬레이터 단독 페이지.
+     내용은 stayfit.html 의 #try 와 같다. 수정할 때는 두 곳을 함께 고칠 것. -->
+<body class="embed">
+    <div class="sim-app" id="simApp">
+    <div class="stepper" id="stepper" role="tablist" aria-label="사용 단계"></div>
+    <div class="sim-shell">
+      <div class="stage" id="stage">
+        <!-- 손님 시점(1인칭). 각 장면의 data-out은 "밖에서 보기" 3인칭 컷 -->
+        <div class="scene" data-step="0" data-out="assets/img/step1_kiosk.jpg?v=1213a">
+          <img class="pov on" data-v="a" src="assets/img/pov1_kiosk_scan.jpg" alt="손님 시점: 키오스크 패드에 니트 태그를 댄다">
+          <img class="pov" data-v="b" src="assets/img/pov1_kiosk_booked.jpg" alt="손님 시점: 키오스크에 예약 접수 화면이 뜬다" loading="lazy"></div>
+        <div class="scene" data-step="1" data-out="assets/img/step2_phone.jpg">
+          <img class="pov on" data-v="a" src="assets/img/pov2_phone_wait.jpg" alt="손님 시점: 휴대폰에 대기 중 화면" loading="lazy">
+          <img class="pov" data-v="b" src="assets/img/pov2_phone_entry.jpg" alt="손님 시점: 휴대폰에 A2 입장 알림과 입장 QR" loading="lazy"></div>
+        <div class="scene" data-step="2" data-out="assets/img/step3_entry.jpg">
+          <video class="clip" src="assets/video/pov/s3_entry.mp4?v=1213n" poster="assets/video/pov/s3_entry_first.jpg?v=1213n" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="3" data-out="assets/img/out_mirror.jpg?v=1213j">
+          <video class="clip" src="assets/video/pov/s4_mirror.mp4?v=1213w" poster="assets/video/pov/s4_mirror_first.jpg?v=1213w" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="4">
+          <video class="clip pov on" data-v="hang" src="assets/video/pov/s5_hang.mp4?v=1213p" poster="assets/video/pov/s5_hang_first.jpg?v=1213p" muted playsinline preload="none"></video>
+          <div class="cabinet pov" data-v="cab"><div class="cab-view" id="cabView">
+            <img src="assets/img/cab_staff.jpg?v=1213b" data-s="staff" alt="벽 너머: 직원이 교환함 뒷문을 열고 L 니트를 건다" class="on" loading="lazy">
+            <img src="assets/img/cab_closed.jpg" data-s="closed" alt="양쪽 문이 닫히고 도착등이 켜진 교환함" loading="lazy">
+            <div class="cab-labels"><span>← 직원 통로</span><span>피팅룸 →</span></div>
+          </div></div>
+          <video class="clip pov" data-v="take" src="assets/video/pov/s5_take.mp4?v=1213p" poster="assets/video/pov/s5_take_first.jpg?v=1213p" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="5" data-out="assets/img/out_pay.jpg?v=1213j">
+          <video class="clip" src="assets/video/pov/s6_pay.mp4?v=1213w" poster="assets/video/pov/s6_pay_first.jpg?v=1213w" muted playsinline preload="none"></video></div>
+        <div class="scene" data-step="6" data-out="assets/img/step7_pickup.jpg">
+          <img class="pov on" src="assets/img/pov7_counter.jpg" alt="손님 시점: 수령 카운터에서 직원이 쇼핑백을 건넨다" loading="lazy">
+          <div class="phone-card" id="qrCard"><img src="assets/img/ui_pickup_qr.jpg" alt="앱의 수령 QR 화면" loading="lazy"></div></div>
+        <img class="outside" id="outside" alt="밖에서 본 같은 단계" hidden>
+        <span class="view-tag" id="viewTag">손님 시점</span>
+        <button class="view-toggle" id="viewToggle" type="button" aria-pressed="false">밖에서 보기</button>
+        <button class="fs-toggle" id="fsToggle" type="button" aria-label="전체화면">⛶ 전체화면</button>
+      </div>
+      <div class="panel" id="panel" aria-live="polite">
+        <p class="k" id="pK"></p>
+        <h3 id="pTitle"></h3>
+        <p class="desc" id="pDesc"></p>
+        <p class="hint" id="pHint"></p>
+        <div class="actions" id="pActions"></div>
+        <div class="status" id="cabStatus" hidden>
+          <div id="stStaff">직원 쪽 문<b>열림</b></div>
+          <div id="stGuest" class="locked">피팅룸 쪽 문<b>잠김</b></div>
+          <div id="stLamp" class="lamp">도착등<b>꺼짐</b></div>
+        </div>
+        <div class="toast" id="toast"></div>
+        <div class="next-row">
+          <button class="btn ghost" id="prev">← 이전</button>
+          <button class="btn red" id="next" disabled>다음 단계 →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+<script src="assets/callouts.js?v=1213t"></script>
+<script src="assets/simulator.js?v=1208a"></script>
+</body>
+</html>
