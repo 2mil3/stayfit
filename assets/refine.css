@@ -1,0 +1,58 @@
+:root{--g:clamp(22px,5vw,92px)}
+body{--sub:#67625c}
+.feature{align-items:center}
+.cover{display:block;position:relative;height:100%;touch-action:pan-y}
+.feature .cover img{position:absolute;inset:0;opacity:0;transition:opacity .45s, transform .8s var(--ease)}
+.feature .cover img.active{opacity:1}
+.feature:not(:has(.cover:hover)) img{transform:none}
+.views{display:flex;gap:24px;margin-top:16px;border-bottom:1px solid var(--line)}
+.views button{height:44px;position:relative;color:var(--sub);font-weight:600}
+.views button[aria-pressed=true]{color:var(--ink)}
+.views button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--red)}
+#caption{min-height:3.1em;max-width:23em}
+#works,#about,#contact{scroll-margin-top:76px}
+.home-hero h1{font-size:clamp(32px,8.2vw,116px);letter-spacing:-.055em}
+.home-hero .eyebrow{margin-bottom:14px;font-size:14px}
+@media(max-width:860px){
+ .home-hero{min-height:auto;padding:120px 0 50px}
+ .home-hero p{font-size:16px;margin-top:18px}
+ .home-hero h1{font-size:min(8.1vw,62px)}
+ .home-hero .eyebrow{font-size:12px}
+ .feature figure{aspect-ratio:1.6}
+ .feature .go{margin-top:18px}
+ .views{margin-top:8px}
+}
+@media(max-width:380px){.nav ul{gap:10px;font-size:12px}.nav .brand{font-size:14px}}
+body.sf{--ink:#f1ece4;--sub:#c6baae;--bg:#14110f;--warm:#1a1613;--red:#dc1d29;--wrap:1240px}
+body.sf .nav{color:var(--ink);background:transparent;text-shadow:0 1px 6px #14110f}
+body.sf .nav .brand{font:inherit;font-weight:800}
+body.sf .nav ul{font-size:14px}
+body.sf .nav.solid,body.sf .nav.expanded{background:rgba(20,17,15,.97)}
+body.sf #problem,body.sf #details,body.sf #try{background:var(--warm);color:var(--ink)}
+.sf #problem .scope,.sf .detail p,.sf .mat span{color:var(--sub)}
+.sf #try #fsStart{background:var(--ink);color:var(--bg);border-radius:40px}
+.sf .head h2,.sf .concept-big h2,.sf #problem h2{font-weight:750}
+.sf .concept-big h2 span{color:#f33139}
+.sf #openDoor{margin-left:12px}
+#doorDemo{margin:auto;border:none;width:min(92vw,72svh,740px);background:var(--wood);color:#211d18;overflow:auto}
+#doorDemo::backdrop{background:rgba(10,8,6,.83)}
+.doorStage{overflow:hidden;position:relative;aspect-ratio:1.08}
+#doorDemo .room{position:absolute;inset:0 auto auto 50%;height:100%;width:auto;min-height:0;margin:0;transform:translateX(-71%)}
+#doorDemo .room:before,#doorDemo .room:after{display:none}
+#doorDemo .tools{display:flex;align-items:center;justify-content:space-between;padding:4px 6%;border-top:1px solid #211d1833}
+#doorDemo .tools button{position:static;padding:12px 0;font-weight:650}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:700px){.sf #openDoor{margin-left:0}.sf .hero .copy{display:flex;align-items:start;flex-direction:column}.sf .hero #openDoor{margin-top:12px}.sf .hero .cta{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.feature .cover img,.doorPanel{transition:none}}
+.sf .hero .copy{z-index:2}
+.sf .hero .lead-ko,.sf .hero .eyebrow{color:#f5eee6}
+.sf .hero #openDoor{box-shadow:inset 0 0 0 1px #f1ece47a;background:#14110f55;color:var(--ink)}
+.sf .hero #openDoor:hover{background:var(--ink);color:#14110f}
+@media(min-width:701px) and (max-width:1140px){
+ .sf .hero:before{background:linear-gradient(90deg,#14110ff0 12%,#14110f99 44%,transparent 78%)}
+}
+@media(max-width:700px){
+ .sf .hero:before{background:linear-gradient(0deg,#14110f 7%,#14110f99 48%,transparent 82%)}
+ .sf .hero .lead{font-size:clamp(16px,5vw,20px)}
+ .sf .hero .eyebrow{font-size:clamp(10px,3vw,13px)}
+}

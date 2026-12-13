@@ -143,7 +143,7 @@
     stepper.innerHTML = "";
     steps.forEach((s, i) => {
       const b = document.createElement("button");
-      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === cur);
+      b.setAttribute("role", "tab"); b.setAttribute("aria-label",s.k); b.setAttribute("aria-selected", i === cur);
       b.className = (i === cur ? "current " : "") + (done.has(i) ? "done" : "");
       b.innerHTML = `<i>${done.has(i) && i !== cur ? "✓" : i + 1}</i><span>${s.k.split("· ")[1]}</span>`;
       b.addEventListener("click", () => go(i));
@@ -190,7 +190,7 @@
     app.classList.toggle("full", on);
     document.body.classList.toggle("sim-full", on);
     setTimeout(() => checkImmersed(), 50); // 초기화 뒤에만 불리므로 안전
-    fsToggle.textContent = on ? "✕ 전체화면 닫기" : "⛶ 전체화면";
+    fsToggle.textContent = on ? "✕ 전체화면 닫기" : "전체화면";
     fsToggle.setAttribute("aria-label", on ? "전체화면 닫기" : "전체화면");
   };
   const enterFull = () => {
@@ -206,7 +206,7 @@
   fsToggle.addEventListener("click", () => (isFull() ? exitFull() : enterFull()));
   // PC 가로 화면: 섹션 자체가 화면을 꽉 채우는 몰입형. 시작 버튼은 그 화면으로 스크롤한다.
   const DESK = matchMedia("(min-width: 961px) and (orientation: landscape)");
-  const labelStart = () => { if (fsStart) fsStart.textContent = DESK.matches ? "체험 화면 열기 ↓" : "전체화면으로 체험하기 ⛶"; };
+  const labelStart = () => { if (fsStart) fsStart.textContent = DESK.matches ? "체험 화면 열기 ↓" : "전체화면으로 체험하기"; };
   labelStart(); DESK.addEventListener("change", labelStart);
   if (fsStart) fsStart.addEventListener("click", () => {
     if (DESK.matches) scrollTo({ top: scrollY + (app.parentElement.id === "simPin" ? app.parentElement : app).getBoundingClientRect().top, behavior: "smooth" });
