@@ -104,21 +104,21 @@
           play(clip('[data-v="hang"]'), () => {
             // 벽 너머(단면)로 전환: 직원 쪽 셔터 열림 → 피팅룸 쪽은 잠김
             Object.assign(cab, { staff: "open", guest: "closed", lamp: false });
-            show("cab"); showCab("staff"); tag("벽 너머 · 교환함 단면"); renderCab(); cabStatus.hidden = false;
-            pDesc.innerHTML = "직원이 통로 쪽 셔터로 L을 걸었어요. 피팅룸 쪽 셔터을 먼저 열어 보세요." +
+            show("cab"); showCab("staff"); tag("벽 너머 · 직원 통로 쪽"); renderCab(); cabStatus.hidden = false;
+            pDesc.innerHTML = "직원이 통로 쪽 셔터로 L을 걸었어요. 피팅룸 쪽 셔터를 먼저 열어 보세요." +
               '<span class="en">The opposite door opens only once the first door is closed and locked.</span>';
-            hint("벽 너머 직원이 L을 걸었어요. 피팅룸 쪽 셔터을 먼저 열어 보세요");
+            hint("벽 너머 직원이 L을 걸었어요. 피팅룸 쪽 셔터를 먼저 열어 보세요");
             hangB.remove(); interlock();
           });
         }, "hang");
         const interlock = () => {
           const closeB = btn("직원 쪽 셔터 닫기 · 잠금", "ghost", () => {
             cab.staff = "closed"; cab.lamp = true; showCab("closed"); renderCab(); closeB.disabled = true;
-            toast("양쪽 셔터가 닫히고 도착등이 켜졌어요. 이제 피팅룸 쪽 셔터을 열 수 있어요.");
-            hint("이제 피팅룸 쪽 셔터을 열어 L을 꺼내 보세요");
+            toast("양쪽 셔터가 닫히고 도착등이 켜졌어요. 이제 피팅룸 쪽 셔터를 열 수 있어요.");
+            hint("이제 피팅룸 쪽 셔터를 열어 L을 꺼내 보세요");
           }, "staff");
           btn("피팅룸 쪽 셔터 열기", "", (b) => {
-            if (cab.staff === "open") { shake(b); toast("직원 쪽 셔터이 열려 있는 동안 피팅룸 쪽 셔터은 잠겨 있어요.", "warn"); return; }
+            if (cab.staff === "open") { shake(b); toast("직원 쪽 셔터가 열려 있는 동안 피팅룸 쪽 셔터는 잠겨 있어요.", "warn"); return; }
             b.disabled = true; cab.guest = "open"; renderCab();
             show("take"); tag("손님 시점");
             play(clip('[data-v="take"]'), () => {
