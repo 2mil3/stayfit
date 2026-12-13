@@ -3,7 +3,7 @@
   if(one('.cover')) {
     const photos = [...document.querySelectorAll('.cover img')];
     const views = [...document.querySelectorAll('.views button')];
-    const descriptions = ['사이즈를 바꿀 때도 방을 나갈 필요가 없는 피팅룸.', '거울에서 사이즈를 고르면 옆 교환함에 옷이 도착합니다.', '방과 직원 통로 사이, 옷만 오가는 양방향 교환함입니다.'];
+    const descriptions = ['옷이 찾아오는 피팅룸.', '거울에서 새 사이즈를 요청합니다.', '옷만 오가는 양방향 교환함.'];
     let current = 0, start;
     function show(i) {
       current = (i + views.length) % views.length;
