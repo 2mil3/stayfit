@@ -41,7 +41,7 @@
     const next=forward?coords.findIndex(y=>y>110):coords.findLastIndex(y=>y<35);
     if(next>=0){e.preventDefault();move(next)}
   });
-  if(!$('.structure')) return;
+  if(!$('#proof')) return;
   const slides=all('.detail').map(el=>[el.querySelector('img').src,el.querySelector('h3').textContent,el.querySelector('p').textContent]);
   const viewer=make('dialog','desk-view');
   viewer.setAttribute('aria-label','프로젝트 사진 확대');
@@ -96,43 +96,6 @@
   all('.detail figure').forEach((fig,i)=>{
     const b=button('↗',()=>open(i),slides[i][1]+' 확대');b.classList.add('desk-detail');fig.append(b);
   });
-  // The plan and the exploded view share one frame position.
-  const fig=$('.structure .sf-fig'),jump=fig.querySelector('a'),img=jump.querySelector('img');
-  const rail=make('input','desk-rail'), controls=make('div','desk-controls'),status=make('span','');
-  const stepNames=['예약 확인','입장','부스 구조','직원 통로','도착 표시','옷 꺼내기'];
-  const path=i=>'assets/scene/s'+String(i).padStart(4,'0')+'.webp';
-  jump.replaceWith(img);img.draggable=false;img.classList.add('desk-scene');
-  Object.assign(rail,{type:'range',min:0,max:344,value:135});
-  rail.setAttribute('aria-label','부스 작동 과정');
-  let timer,drag;
-  function frame(i){
-    rail.value=Math.round(i);
-    const k=+rail.value, text=stepNames[[42,100,181,245,311,345].findIndex(end=>k<end)];
-    img.src=path(k);img.alt='부스 작동 과정 · '+text;
-    rail.setAttribute('aria-valuetext',text);status.textContent=text;
-  }
-  function stop(){clearInterval(timer);timer=null;play.textContent='▶ 재생'}
-  const play=button('▶ 재생',()=>{
-    if(timer){stop();return}
-    frame(0);play.textContent='Ⅱ 정지';
-    timer=setInterval(()=>{frame(+rail.value+1);if(+rail.value>=344)stop()},50);
-  },'처음부터 재생 또는 정지');
-  controls.append(play,rail,status);fig.insertBefore(controls,fig.querySelector('figcaption'));
-  fig.querySelector('figcaption a').textContent='전체 장면 보기 ↗';fig.querySelector('figcaption').prepend('좌우로 드래그해 보세요　·　');
-  status.textContent='부스 구조';img.title='좌우로 드래그해 부스를 살펴보세요';
-  rail.oninput=()=>{stop();frame(rail.value)};
-  const seek=e=>{const r=img.getBoundingClientRect();frame((e.clientX-r.left)/r.width*344)};
-  img.onpointerdown=e=>{if(e.button)return;stop();drag=true;img.setPointerCapture(e.pointerId);seek(e)};
-  img.onpointermove=e=>{if(drag)seek(e)};
-  img.onlostpointercapture=()=>drag=false;
-  const spots=all('#plan .spot');
-  spots.forEach((b,i)=>{
-    b.addEventListener('click',()=>{stop();frame(b.getAttribute('aria-expanded')==='true'?[11,84,323,210][i]:135)});
-    b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();const next=spots[(i+(e.key==='ArrowRight'?1:3))%4];next.focus();next.click();
-    }};
-  });
-  new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop()}).observe(fig);
   const movie=$('#watch video'),chapters=make('div','desk-chapters');
   const cuts=[[0,'예약'],[8,'입장 QR'],[12,'문 열기'],[14,'사이즈 요청'],[20,'옷 맡기기'],[26,'직원 교환'],[38,'새 옷 받기'],[44,'결제'],[48,'수령']];
   cuts.forEach(([t,title])=>{
@@ -162,3 +125,5 @@
   flick.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();hold()}};
   flick.onkeyup=release;presets.append(flick);
 })();
+
+

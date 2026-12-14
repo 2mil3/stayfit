@@ -68,17 +68,6 @@
       if(active){active.click();active.focus()}
     }
   });
-  const plan=one('#plan');
-  const info=one('#planInfo');
-  function updateInfo(){
-    const active=plan.querySelector('[aria-expanded="true"]');
-    info.replaceChildren();
-    if(active){
-      const el=document.getElementById(active.dataset.card);
-      info.textContent=el.querySelector('h4').textContent+' · '+el.lastChild.textContent;
-    } else info.textContent='번호를 눌러 옷이 오가는 길을 살펴보세요.';
-  }
-  new MutationObserver(updateInfo).observe(plan,{attributes:true,attributeFilter:['aria-expanded'],subtree:true});
   const compare=one('.pf-tabs');
   compare.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;

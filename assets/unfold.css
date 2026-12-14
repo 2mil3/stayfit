@@ -1,0 +1,41 @@
+body.sf #problem{display:grid;grid-template-columns:1fr 1.25fr;padding:0;gap:0;background:#1d1916;min-height:0}
+#problem>div{padding:5vw var(--g)}
+#problem figure:last-child{align-self:stretch;height:78vh;overflow:hidden}
+#problem figure img{height:100%;object-fit:cover;object-position:50% 44%;filter:saturate(.54) sepia(.24) brightness(.88)}
+#problem .scope{display:none}
+.sf #concept{padding-bottom:0}
+.unfold{height:860vh;position:relative;background:#100d0b}
+.unfold-view{position:sticky;top:0;height:100vh;margin:0;overflow:hidden;display:grid;place-items:center}
+.unfold canvas{width:100%;height:100vh;object-fit:contain;background:#100d0b}
+.unfold figcaption,.unfold a{position:absolute;bottom:5vh;color:#fff;font-size:15px;text-shadow:0 1px 5px black}
+.unfold a{right:var(--g)}
+.unfold figcaption{display:flex;align-items:center;gap:18px;left:var(--g)}
+.unfold i{width:22vw;height:2px;background:#ffffff55}
+.unfold i:before{display:block;content:"";height:100%;background:#fd3839;transform-origin:left;transform:scaleX(var(--progress,0))}
+.sf #lk.guided>.lk-side>.lk-btn:disabled{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.unfold{height:80vh}.unfold-view,.unfold canvas{height:80vh}.unfold figcaption{display:none}}
+@media(max-width:800px){.unfold a{font-size:12px}body.sf #problem{display:block}#problem figure:last-child{height:55vh}}
+.mode-switch{display:flex;gap:25px;margin:0 0 14px}
+.mode-switch button{color:#b6aca2;padding:7px 0;font-size:17px;border-bottom:2px solid transparent}
+.mode-switch [aria-pressed=true]{color:#fff;border-color:#f6343a}
+#proof .orbit[hidden]{display:none}
+#proof .orbit{width:100%;max-width:100%;height:auto;aspect-ratio:16/9}
+#proof .orbit canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#proof.live .wrap{max-width:min(104vh,92vw)}
+#proof:has(.mode-switch):not(.live) .wrap{max-width:min(104vh,94vw)}
+#proof .desk-presets{display:none}
+#lk .lk-view:not(.from-staff):not(.vacant)::before{content:"";position:absolute;top:23.55%;left:39.5%;width:21.6%;height:1.2%;border-radius:3px;background:linear-gradient(#47321e,#dfc9b3 22%,#997c60 55%,#51331b);box-shadow:0 2px 3px #28180e70}
+#lk .lk-view.guest-open .lk-led{display:none}
+#lk .lk-view .lk-led{left:14.7%;top:31%;height:15%;width:1%;margin:0;border-radius:5px}
+#lk .lk-view.vacant .lk-led{visibility:hidden}
+#lk .lk-view .staff-photo{object-position:47% center}
+#simApp.guided :is(.hs-dot,.hs-card,#toast){display:none!important}
+#proof.live .desk-compare,#proof.live .pf-tabs{display:none}
+.orbit .split{position:absolute;top:0;bottom:0;width:28px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;z-index:3}
+.orbit .split:before{content:"";position:absolute;left:50%;height:100%;width:1.5px;background:rgba(255,255,255,.78);box-shadow:0 0 8px rgba(0,0,0,.65)}
+.orbit .split span{position:absolute;top:50%;left:50%;translate:-50% -50%;height:44px;width:44px;display:grid;place-items:center;background:#faf7f0;color:#171411;font-size:22px;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.orbit aside{z-index:4}
+.orbit button{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.orbit output{z-index:4;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.orbit .legend{position:absolute;bottom:18px;left:22px;z-index:4;pointer-events:none;font-size:12px;letter-spacing:.12em;color:#eee9df;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+@media(max-width:800px){#proof .orbit{height:300px;aspect-ratio:auto}}

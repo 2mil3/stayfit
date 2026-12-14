@@ -7,13 +7,15 @@
 <meta name="description" content="SPA 매장을 위한 스마트 피팅룸 시스템. 방을 나가지 않고 입어 보고, 바꾸고, 결제까지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=1213h">
-<link rel="stylesheet" href="assets/callouts.css?v=1211a">
 <link rel="stylesheet" href="assets/sf.css?v=1213k">
-
 <link rel="stylesheet" href="assets/room.css">
 <meta name="theme-color" content="#14110f">
 <link rel="stylesheet" href="assets/refine.css">
 <link rel="stylesheet" href="assets/desktop.css">
+<link rel="stylesheet" href="assets/screen-fit.css">
+<link rel="stylesheet" href="assets/journey.css">
+<link rel="stylesheet" href="assets/unfold.css?v=solo2">
+<link rel="stylesheet" href="assets/showcase.css?v=7">
 </head>
 <body class="sf">
 <div class="progress" id="progress"></div>
@@ -21,260 +23,522 @@
   <a class="brand" href="index.html#works">← Works</a>
   <button id="menu" aria-controls="jumps" aria-expanded="false">메뉴</button>
   <ul id="jumps">
-    <li><a href="#concept">공간</a></li><li><a href="#lock">교환함</a></li>
-    <li><a href="#try">피팅 체험</a></li><li><a href="#watch">영상</a></li>
-    <li><a href="#proof">모델 비교</a></li><li><a href="#details">디테일</a></li>
+    <li><a href="#problem">임팩트</a></li>
+    <li><a href="#concept">공간 시퀀스</a></li>
+    <li><a href="#proof">3D · 도면</a></li>
+    <li><a href="#demos">라이브 시연</a></li>
+    <li><a href="#watch">시나리오</a></li>
+    <li><a href="#details">디테일 · CMF</a></li>
   </ul>
 </nav>
+
 <main>
-<header class="hero entry" id="top">
+<!-- 01. HERO -->
+<div class="walk"><header class="hero entry" id="top">
   <img src="assets/hero_A.jpg" alt="저녁 매장 안의 Stay &amp; Fit 피팅룸 부스 외관. 오크 미닫이문이 반쯤 열려 있고 문 위 레일에 흰 조명이 켜져 있다">
   <div class="copy">
-    <p class="eyebrow">Smart fitting room for SPA stores · 2026</p>
+    <p class="eyebrow">Smart fitting room system for SPA stores · 2026</p>
     <h1>STAY<br>&amp; FIT</h1>
     <div class="bar"></div>
     <p class="lead">Customers stay. Garments move.</p>
-    <p class="lead-ko">손님은 피팅룸에 머물고, 옷이 대신 움직입니다.</p>
-    <a class="cta" href="#try">피팅룸 사용해 보기 <span aria-hidden="true">↓</span></a>
-    <a class="cta" href="scene.html" style="margin-left:12px">스크롤로 부스 열어 보기 <span aria-hidden="true">→</span></a>
+    <p class="lead-ko">피팅룸에서 사이즈를 고르면 직원이 벽 너머로 옷을 건넵니다.</p>
+    <div class="hero-actions">
+      <a class="cta" href="#concept">공간 구조 보기 <span aria-hidden="true">↓</span></a>
+      <a class="cta ghost" href="#demos">라이브 기능 체험 ▶</a>
+    </div>
   </div>
   <div class="scroll-cue">SCROLL</div>
-</header>
+</header></div>
+
+<!-- 02. IMPACT & SYSTEM SPEC -->
 <section id="problem">
- <div><h2>다른 사이즈가<br>필요한 순간.</h2>
- <p>다시 옷을 갈아입고, 직원에게 물어보고, 피팅룸 앞에서 또 기다립니다. 손님이 방을 나가지 않고도 옷을 바꿔 입을 수 있을까요?</p>
- <p class="scope">이민규 · 2026 개인 프로젝트<br>제품 디자인 · 공간 · 서비스 · UI</p></div>
- <figure><img src="assets/img/problem_3.jpg" alt="피팅룸을 나와 직원에게 도움을 요청하는 손님" loading="lazy"></figure>
- <figure><img src="assets/img/problem_2.jpg" alt="옷을 안고 차례를 기다리는 손님" loading="lazy"></figure>
+  <div class="prob-copy">
+    <div class="sec-kicker"><em>01</em>THE SHIFT</div>
+    <h2>다른 사이즈가<br>필요한 순간.</h2>
+    <p>옷을 갈아입고 나와 매대를 왕복한 뒤 다시 줄을 설 필요가 없습니다.<br>손님은 부스에 머물고, 옷만 벽 너머로 움직입니다.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card hi"><strong>0회</strong><span>사이즈 교환 재입장 대기</span><small>부스 안 스마트 거울에서 즉시 요청</small></div>
+      <div class="kpi-card hi"><strong>0 m</strong><span>교환 1회당 손님 이동 거리</span><small>매대 왕복 동선을 백스테이지로 분리</small></div>
+      <div class="kpi-card"><strong>1.5 × 1.5 m</strong><span>모듈형 피팅룸 규격</span><small>매장 규모에 맞춰 1열 병렬 확장</small></div>
+      <div class="kpi-card"><strong>60 GHz</strong><span>비촬영 mmWave 재실 감지</span><small>카메라 없이 정지 상태까지 감지</small></div>
+    </div>
+  </div>
+  <figure><img src="assets/img/problem_4.jpg" alt="피팅룸 앞에 길게 늘어선 줄" loading="lazy"></figure>
 </section>
-<!-- 3. CONCEPT / STRUCTURE EXPLORER -->
+
+<!-- 03. SPATIAL UNFOLD (CYCLES 290 FRAMES + END HOLD) -->
 <section class="block concept" id="concept">
   <div class="wrap">
     <div class="concept-big reveal">
-
-      <h2>Customers stay.<br><span>Garments move.</span></h2>
-      <p>가로세로 1.5m의 방 뒤에 직원 통로를 냈습니다. 그 사이 벽을 통해 옷만 오갑니다.</p>
+      <div class="sec-kicker"><em>02</em>SPATIAL SEQUENCE</div>
+      <h2>벽 하나 사이로<br><span>옷만 움직입니다.</span></h2>
+      <p>부스가 분해되며 내부 구조가 열리고, 뒤쪽에서 직원이 옷을 넣고 셔터를 닫는 순간 피팅룸 안 파란 도착등이 켜지며 새 옷이 도착합니다.</p>
     </div>
-    <div class="structure"><figure class="sf-fig reveal"><a href="scene.html">
-      <img src="assets/hero_B.jpg?v=1213a" alt="피팅룸 부스를 분해한 모형 사진. 가운데 벽과 오크 교환함, 둘레에 분리된 벽과 문이 떠 있다" loading="lazy">
-      </a><figcaption><a href="scene.html">스크롤로 부스 분해하기 ↗</a></figcaption>
+  </div>
+  <div class="unfold">
+    <figure class="unfold-view">
+      <canvas width="960" height="540" aria-label="피팅룸 벽이 분해되며 교환함 옷 투입, 직원 셔터 닫힘, 내부 파란 도착등과 고객 셔터 열림이 순서대로 드러납니다"></canvas>
+      <figcaption><span>입구</span><i></i><span>도착</span></figcaption>
+      <a href="#proof">3D · 도면 보기 ↓</a>
     </figure>
-    <div><div class="plan reveal" id="plan" data-ui>
-      <img src="assets/img/plan.jpg?v=1213c" alt="피팅룸 한 칸과 뒤쪽 직원 통로, 두 공간 사이 벽의 양방향 교환함을 보여 주는 3D 단면 투시도. 빨간 선은 직원이 통로에서 가져온 옷이 교환함을 지나 방 안의 손님에게 가는 길">
-      <button class="spot" style="left:36%;top:80.5%" data-card="c1" aria-expanded="false" aria-label="입구 QR 리더">1</button>
-      <button class="spot" style="left:37%;top:56%" data-card="c2" aria-expanded="false" aria-label="피팅룸">2</button>
-      <button class="spot" style="left:56.5%;top:32%" data-card="c3" aria-expanded="false" aria-label="양방향 교환함">3</button>
-      <button class="spot" style="left:69%;top:46%" data-card="c4" aria-expanded="false" aria-label="직원 통로">4</button>
-      <div class="spot-card" id="c1"><h4>입구 QR 리더</h4><span class="en">Entry QR reader</span>앱에 온 입장 QR을 문 옆 리더기에 대면 예약한 방의 문이 열립니다.</div>
-      <div class="spot-card" id="c2"><h4>피팅룸</h4><span class="en">Fitting room</span>손님은 들어온 뒤 결제까지 방을 나가지 않습니다. 스마트 거울로 사이즈를 바꾸고, 거울 옆 단말로 결제합니다.</div>
-      <div class="spot-card" id="c3"><h4>양방향 교환함</h4><span class="en">Two-way cabinet</span>한쪽 롤 셔터가 닫히고 잠겨야 반대쪽 셔터가 열립니다. 직원과 손님이 마주치지 않고 옷을 주고받습니다.</div>
-      <div class="spot-card" id="c4"><h4>직원 통로</h4><span class="en">Staff corridor</span>방 뒤쪽 통로에서 직원이 요청받은 사이즈를 교환함에 넣고, 입어 본 옷을 회수합니다. 빨간 선이 옷이 손님에게 가는 길입니다.</div>
-    </div>
-    <p class="plan-hint" id="planInfo" aria-live="polite">번호를 눌러 옷이 오가는 길을 살펴보세요.</p></div></div>
   </div>
 </section>
 
-<!-- 3b. INTERLOCK TOY -->
-<section class="block lock" id="lock">
-  <div class="wrap">
-    <div class="head reveal">
-
-      <h2>한쪽이 잠겨야<br>반대쪽이 열립니다.</h2>
-      <p>직원과 손님이 마주치지 않도록 두 셔터를 연결했습니다. 직원 쪽에서 옷을 넣고 파란 도착등을 켜 보세요.</p>
-    </div>
-    <div class="lk" id="lk" data-ui>
-      <div class="lk-view empty">
-        <img class="lk-photo" src="assets/scene/photo.webp" alt="교환함 안에 도착한 캐멀 롱코트와 파란 도착 표시등" width="810" height="1080" loading="lazy">
-        <span class="lk-led" id="lkLed" aria-hidden="true"></span>
-        <div class="lk-empty"><b>비어 있어요</b><span>직원이 아직 옷을 넣지 않았어요</span></div>
-        <div class="lk-shutter" aria-hidden="true"></div>
-      </div>
-      <div class="lk-side">
-        <div class="lk-map" aria-hidden="true">
-          <div class="lk-zone"><b>직원 통로</b>벽 뒤</div>
-          <div class="lk-cab"><i class="lk-bar s" id="barS"></i><i class="lk-bar g" id="barG"></i><i class="lk-dot" id="lkDot"></i></div>
-          <div class="lk-zone"><b>피팅룸</b>손님</div>
-        </div>
-        <div class="lk-chips" aria-live="polite">
-          <div class="lk-chip" id="cStaff"></div><div class="lk-chip" id="cGuest"></div><div class="lk-chip" id="cLamp"></div>
-        </div>
-        <div class="lk-btns">
-          <button class="lk-btn" id="bPut" type="button">직원이 옷 넣기</button>
-          <button class="lk-btn ghost" id="bStaff" type="button">직원 쪽 셔터 닫기</button>
-          <button class="lk-btn ghost" id="bGuest" type="button">피팅룸 쪽 셔터 열기</button>
-          <button class="lk-btn" id="bTake" type="button">손님이 옷 꺼내기</button>
-          <button class="lk-btn ghost" id="bReset" type="button" hidden>처음부터</button>
-        </div>
-        <p class="lk-msg" id="lkMsg" role="status"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. SIMULATOR -->
-<section class="block sim" id="try">
-  <div class="wrap">
-    <div class="head reveal">
-
-      <h2>오늘의 피팅</h2>
-      <p>옷의 태그를 찍고, 사이즈를 바꾸고, 카운터에서 새 옷을 받기까지 일곱 장면을 직접 진행해 보세요.</p>
-      <button class="btn red fs-start" id="fsStart" type="button">전체화면으로 체험하기</button>
-    </div>
-  </div>
-    <!-- PC(가로 화면): 화면을 꽉 채우는 몰입형. 스크롤로 닿으면 화면에 맞춰 붙는다 -->
-    <!-- PC: 체험 화면이 위에 닿으면 잠깐 고정(sticky)되고, 근처에서 멈추면 브라우저 스냅으로 화면에 딱 맞춘다 -->
-    <div class="sim-pin" id="simPin">
-    <div class="sim-app" id="simApp" data-ui>
-    <div class="stepper" id="stepper" role="tablist" aria-label="사용 단계"></div>
-    <div class="sim-shell">
-      <div class="stage" id="stage">
-        <!-- 손님 시점(1인칭). 각 장면의 data-out은 "밖에서 보기" 3인칭 컷 -->
-        <div class="scene" data-step="0" data-out="assets/img/step1_kiosk.jpg?v=1213a">
-          <img class="pov on" data-v="a" src="assets/img/pov1_kiosk_scan.jpg" alt="손님 시점: 키오스크 패드에 니트 태그를 댄다">
-          <img class="pov" data-v="b" src="assets/img/pov1_kiosk_booked.jpg" alt="손님 시점: 키오스크에 예약 접수 화면이 뜬다" loading="lazy"></div>
-        <div class="scene" data-step="1" data-out="assets/img/step2_phone.jpg">
-          <img class="pov on" data-v="a" src="assets/img/pov2_phone_wait.jpg" alt="손님 시점: 휴대폰에 대기 중 화면" loading="lazy">
-          <img class="pov" data-v="b" src="assets/img/pov2_phone_entry.jpg" alt="손님 시점: 휴대폰에 A2 입장 알림과 입장 QR" loading="lazy"></div>
-        <div class="scene" data-step="2" data-out="assets/img/step3_entry.jpg">
-          <video class="clip" src="assets/video/pov/s3_entry.mp4?v=1213n" poster="assets/video/pov/s3_entry_first.jpg?v=1213n" muted playsinline preload="none"></video></div>
-        <div class="scene" data-step="3" data-out="assets/img/out_mirror.jpg?v=1213j">
-          <video class="clip" src="assets/video/pov/s4_mirror_v7.mp4?v=1213x" poster="assets/video/pov/s4_mirror_v7_first.jpg?v=1213x" muted playsinline preload="none"></video></div>
-        <div class="scene" data-step="4">
-          <video class="clip pov on" data-v="hang" src="assets/video/pov/s5_hang_v7.mp4?v=1213x" poster="assets/video/pov/s5_hang_v7_first.jpg?v=1213x" muted playsinline preload="none"></video>
-          <div class="cabinet pov" data-v="cab"><div class="cab-view" id="cabView">
-            <img src="assets/img/cab_staff_v7.jpg" data-s="staff" alt="벽 너머 직원 통로에서 본 교환함. 직원 쪽 셔터가 올라가 있고 캐멀 코트와 L 니트가 걸려 있다" class="on" loading="lazy">
-            <img src="assets/img/cab_closed_v7.jpg" data-s="closed" alt="양쪽 셔터가 닫히고 도착등이 켜진 교환함" loading="lazy">
-          </div></div>
-          <video class="clip pov" data-v="take" src="assets/video/pov/s5_take_v7.mp4?v=1213x" poster="assets/video/pov/s5_take_v7_first.jpg?v=1213x" muted playsinline preload="none"></video></div>
-        <div class="scene" data-step="5" data-out="assets/img/out_pay.jpg?v=1213j">
-          <video class="clip" src="assets/video/pov/s6_pay_v7.mp4?v=1213x" poster="assets/video/pov/s6_pay_v7_first.jpg?v=1213x" muted playsinline preload="none"></video></div>
-        <div class="scene" data-step="6" data-out="assets/img/step7_pickup.jpg">
-          <img class="pov on" src="assets/img/pov7_counter.jpg" alt="손님 시점: 수령 카운터에서 직원이 쇼핑백을 건넨다" loading="lazy">
-          <div class="phone-card" id="qrCard"><img src="assets/img/ui_pickup_qr.jpg" alt="앱의 수령 QR 화면" loading="lazy"></div></div>
-        <img class="outside" id="outside" alt="밖에서 본 같은 단계" hidden>
-        <span class="view-tag" id="viewTag">손님 시점</span>
-        <button class="view-toggle" id="viewToggle" type="button" aria-pressed="false">밖에서 보기</button>
-        <button class="fs-toggle" id="fsToggle" type="button" aria-label="전체화면">전체화면</button>
-      </div>
-      <div class="panel" id="panel" aria-live="polite">
-        <p class="k" id="pK"></p>
-        <h3 id="pTitle"></h3>
-        <p class="desc" id="pDesc"></p>
-        <p class="hint" id="pHint"></p>
-        <div class="actions" id="pActions"></div>
-        <div class="status" id="cabStatus" hidden>
-          <div id="stStaff">직원 쪽 셔터<b>열림</b></div>
-          <div id="stGuest" class="locked">피팅룸 쪽 셔터<b>잠김</b></div>
-          <div id="stLamp" class="lamp">도착등<b>꺼짐</b></div>
-        </div>
-        <div class="toast" role="status" id="toast"></div>
-        <div class="next-row">
-          <button class="btn ghost" id="prev">← 이전</button>
-          <button class="btn red" id="next" disabled>다음 단계 →</button>
-        </div>
-      </div>
-    </div>
-    </div>
-    <span class="sim-pin-end" aria-hidden="true"></span>
-    </div>
-</section>
-
-<!-- 5. WATCH -->
-<section class="block watch" id="watch">
-  <div class="wrap">
-    <div class="head reveal">
-
-      <h2>50초로 보는 한 번의 피팅</h2>
-      <p>손님의 시선으로 따라간 예약부터 수령까지</p>
-    </div>
-    <div class="video-frame reveal">
-      <video src="assets/video/flow_v8.mp4?v=1213x" poster="assets/img/flow_poster_v7.jpg" controls muted playsinline preload="none"></video>
-    </div>
-    <p class="video-note">AI 생성 영상·이미지(Kling)를 편집한 시나리오 영상입니다. 거울 화면 글자는 합성했습니다.</p>
-  </div>
-</section>
-
-<!-- 5b. MODEL = PHOTO -->
+<!-- 04. 3D PBR COMPARISON + INTERACTIVE ORTHOGRAPHIC BLUEPRINT -->
 <section class="block proof" id="proof">
   <div class="wrap">
     <div class="head reveal">
+      <div class="sec-kicker"><em>03</em>3D ARCHITECTURE &amp; BLUEPRINT</div>
+      <h2>부스를 돌려 보세요</h2>
+      <p id="proofDesc">부스를 상하좌우로 돌려 보고, 화살표를 밀어 모델과 렌더를 비교하세요.</p>
+    </div>
+    <div class="proof-tabs" role="tablist" aria-label="구조 탐색 모드">
+      <button type="button" role="tab" data-tab="3d" aria-selected="true">3D 모델 · 렌더 비교</button>
+      <button type="button" role="tab" data-tab="blueprint" aria-selected="false">치수 · 인체공학 도면</button>
+    </div>
 
-      <h2>모델에서 매장으로</h2>
-      <p>선을 좌우로 끌어 보세요. 왼쪽은 Rhino 모델 렌더, 오른쪽은 질감을 입힌 이미지입니다.</p>
+    <!-- Interactive Architectural Paper CAD Drawing (Tab 2) -->
+    <div class="blueprint-panel arch-paper" id="bpPanel" hidden>
+      <div class="bp-toolbar">
+        <div class="bp-layers" role="group" aria-label="도면 레이어 전환">
+          <button type="button" data-layer="dims" aria-pressed="true">치수선 (mm)</button>
+          <button type="button" data-layer="ergo" aria-pressed="true">인체공학 · 회전반경</button>
+          <button type="button" data-layer="flow" aria-pressed="true">동선 분리</button>
+          <button type="button" data-layer="tech" aria-pressed="true">조명 · 센서</button>
+        </div>
+        <span class="bp-scale">DWG SF-A01 · PLAN 1:25 · UNIT: mm</span>
+      </div>
+      <div class="bp-stage">
+        <svg class="bp-svg" viewBox="0 0 920 520" role="img" aria-label="Stay &amp; Fit 1,500x1,500mm 피팅룸과 후면 직원 통로 건축 평면 도면">
+          <defs>
+            <!-- Architectural 45-deg cut-wall section hatch -->
+            <pattern id="wallHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#141210" stroke-width="0.9" stroke-opacity="0.34"/>
+            </pattern>
+            <!-- Architectural 45-deg dimension slash tick -->
+            <marker id="dim-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <line x1="2" y1="8" x2="8" y2="2" stroke="#1f1c19" stroke-width="1.4"/>
+            </marker>
+            <marker id="arr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1868c4"/>
+            </marker>
+            <marker id="arr-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d92626"/>
+            </marker>
+          </defs>
+
+          <!-- Outer technical drawing border frame -->
+          <rect x="14" y="14" width="892" height="492" fill="none" stroke="#141210" stroke-width="1.2" stroke-opacity="0.55"/>
+          <rect x="18" y="18" width="884" height="484" fill="none" stroke="#141210" stroke-width="0.45" stroke-opacity="0.3"/>
+
+          <!-- Backstage Staff Corridor Zone -->
+          <rect x="134" y="54" width="632" height="114" fill="rgba(20,18,16,0.03)" stroke="#5b544c" stroke-width="0.9" stroke-dasharray="6 4"/>
+          <text x="150" y="76" fill="#3a3530" font-size="11" font-weight="700" letter-spacing="1.4" font-family="ui-monospace, monospace">BACKSTAGE · STAFF SERVICE CORRIDOR (W 1,100)</text>
+
+          <!-- Architectural Cut Walls (double-line thickness with 45-deg section hatch) -->
+          <g stroke="#141210" stroke-linejoin="miter">
+            <!-- Interior 3x3 terrazzo floor tile grid (fine hairline) -->
+            <rect x="294" y="180" width="322" height="240" fill="#faf7f2" stroke="none"/>
+            <path d="M401 180 V420 M509 180 V420 M294 260 H616 M294 340 H616" stroke="#141210" stroke-width="0.45" stroke-opacity="0.22"/>
+
+            <!-- Left wall (thick cut) -->
+            <rect x="280" y="168" width="14" height="264" fill="url(#wallHatch)" stroke-width="2"/>
+            <!-- Right wall (thick cut) -->
+            <rect x="616" y="168" width="14" height="264" fill="url(#wallHatch)" stroke-width="2"/>
+            <!-- Back wall (left of cabinet) -->
+            <rect x="294" y="168" width="194" height="14" fill="url(#wallHatch)" stroke-width="2"/>
+            <!-- Back wall (right corner pier) -->
+            <rect x="602" y="168" width="14" height="14" fill="url(#wallHatch)" stroke-width="2"/>
+            <!-- Front wall left (beside sliding door) -->
+            <rect x="294" y="418" width="194" height="14" fill="url(#wallHatch)" stroke-width="2"/>
+            <!-- Front wall right jamb -->
+            <rect x="602" y="418" width="14" height="14" fill="url(#wallHatch)" stroke-width="2"/>
+
+            <!-- Oak Sliding Door Leaf & Upper Track Rail -->
+            <line x1="294" y1="436" x2="616" y2="436" stroke="#141210" stroke-width="0.9"/>
+            <rect x="330" y="431" width="162" height="8" fill="#d8c3a8" stroke="#141210" stroke-width="1.4"/>
+            <line x1="494" y1="425" x2="600" y2="425" stroke="#141210" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+            <!-- Smart Mirror (Back wall left) -->
+            <rect x="314" y="184" width="146" height="7" fill="#d8e2ea" stroke="#141210" stroke-width="1.2"/>
+            <text x="387" y="203" text-anchor="middle" fill="#46403a" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">MIRROR 600</text>
+
+            <!-- Pass-Through Interlock Cabinet (straddling back partition wall) -->
+            <rect x="488" y="138" width="114" height="76" fill="#ebe0d1" stroke="#141210" stroke-width="1.9"/>
+            <line x1="494" y1="145" x2="596" y2="145" stroke="#141210" stroke-width="1.2"/>
+            <line x1="494" y1="207" x2="596" y2="207" stroke="#141210" stroke-width="1.2"/>
+            <line x1="488" y1="176" x2="602" y2="176" stroke="#141210" stroke-width="0.8" stroke-dasharray="4 3"/>
+            <text x="545" y="159" text-anchor="middle" fill="#141210" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">INTERLOCK</text>
+            <text x="545" y="199" text-anchor="middle" fill="#46403a" font-size="9" font-family="ui-monospace, monospace">500 × 380</text>
+
+            <!-- Left Wall Payment Terminal Shelf & Hook -->
+            <rect x="294" y="246" width="22" height="54" fill="#e8e2d8" stroke="#141210" stroke-width="1.2"/>
+            <rect x="298" y="256" width="13" height="34" rx="1" fill="#2a2724" stroke="none"/>
+
+            <!-- Folding Oak Bench (Front-left) -->
+            <rect x="294" y="352" width="66" height="60" fill="#e5d5c0" stroke="#141210" stroke-width="1.2"/>
+            <line x1="302" y1="352" x2="302" y2="412" stroke="#141210" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <text x="331" y="405" text-anchor="middle" fill="#4a423a" font-size="8.5" font-weight="600" font-family="ui-monospace, monospace">BENCH</text>
+          </g>
+
+          <!-- LAYER: ARCHITECTURAL DIMENSIONS (Black Ink + 45-deg Slash Ticks) -->
+          <g class="bp-layer" id="layer-dims" stroke="#1f1c19" stroke-width="0.9" fill="#141210" font-size="11.5" font-family="ui-monospace, monospace">
+            <!-- Booth Overall Width 1,500 -->
+            <line x1="280" y1="466" x2="630" y2="466" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)"/>
+            <line x1="280" y1="438" x2="280" y2="474" stroke-opacity="0.45"/>
+            <line x1="630" y1="438" x2="630" y2="474" stroke-opacity="0.45"/>
+            <text x="455" y="483" text-anchor="middle" font-weight="700">1,500 (MODULE WIDTH)</text>
+
+            <!-- Booth Overall Depth 1,500 -->
+            <line x1="668" y1="168" x2="668" y2="432" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)"/>
+            <line x1="636" y1="168" x2="676" y2="168" stroke-opacity="0.45"/>
+            <line x1="636" y1="432" x2="676" y2="432" stroke-opacity="0.45"/>
+            <text x="684" y="300" font-weight="700">1,500</text>
+            <text x="684" y="316" fill="#5c554d" font-size="10.5">H 2,350 mm</text>
+
+            <!-- Staff Corridor Depth 1,100 -->
+            <line x1="668" y1="54" x2="668" y2="168" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)"/>
+            <line x1="636" y1="54" x2="676" y2="54" stroke-opacity="0.45"/>
+            <text x="684" y="114" font-weight="700">1,100</text>
+
+            <!-- Door Clear Opening 740 -->
+            <line x1="494" y1="406" x2="602" y2="406" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)"/>
+            <text x="548" y="399" text-anchor="middle" font-size="10.5" font-weight="700">740</text>
+          </g>
+
+          <!-- LAYER: ERGONOMICS & TURNING RADIUS -->
+          <g class="bp-layer" id="layer-ergo">
+            <circle cx="464" cy="312" r="82" fill="rgba(29,122,70,0.06)" stroke="#1d7a46" stroke-width="1.2" stroke-dasharray="5 3"/>
+            <text x="464" y="309" text-anchor="middle" fill="#176137" font-size="11" font-weight="700" font-family="ui-monospace, monospace">Ø 1,200</text>
+            <text x="464" y="324" text-anchor="middle" fill="#236b42" font-size="10" font-weight="600">휠체어 · 탈의 회전 반경</text>
+            <path d="M 380 284 A 92 92 0 0 1 482 224" fill="none" stroke="#a66316" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="382" y="246" fill="#8f530e" font-size="10" font-weight="600">도달 반경 650</text>
+          </g>
+
+          <!-- LAYER: CIRCULATION SEPARATION (Red Frontstage / Blue Backstage) -->
+          <g class="bp-layer" id="layer-flow">
+            <path d="M 548 492 C 548 458, 540 434, 518 362" fill="none" stroke="#d92626" stroke-width="2.2" marker-end="url(#arr-r)"/>
+            <text x="562" y="492" fill="#b81d1d" font-size="11" font-weight="700">손님 입실 (Frontstage)</text>
+            <path d="M 206 112 L 545 112 L 545 134" fill="none" stroke="#1868c4" stroke-width="2.2" marker-end="url(#arr-b)"/>
+            <text x="210" y="102" fill="#1456a3" font-size="11" font-weight="700">직원 의류 전달 (Backstage · 비대면)</text>
+          </g>
+
+          <!-- LAYER: SENSORS & LIGHTING -->
+          <g class="bp-layer" id="layer-tech">
+            <circle cx="464" cy="250" r="5" fill="#141210" stroke="#1868c4" stroke-width="1.8"/>
+            <circle cx="464" cy="250" r="16" fill="none" stroke="#1868c4" stroke-width="1" stroke-opacity="0.55"/>
+            <text x="464" y="228" text-anchor="middle" fill="#1456a3" font-size="10" font-weight="700" font-family="ui-monospace, monospace">60GHz mmWave</text>
+            <!-- Arrival LED signal -->
+            <rect x="479" y="185" width="5.5" height="24" rx="2.5" fill="#1868c4"/>
+            <!-- Vertical mirror LED bars -->
+            <rect x="305" y="185" width="4.5" height="15" rx="2" fill="#c97b1e"/>
+            <rect x="464" y="185" width="4.5" height="15" rx="2" fill="#c97b1e"/>
+            <!-- Entrance QR reader -->
+            <rect x="605" y="421" width="10" height="7" rx="1.5" fill="#1d7a46"/>
+          </g>
+
+          <!-- Architectural Title Block (Bottom Right) -->
+          <g font-family="ui-monospace, monospace" fill="#3a3530">
+            <rect x="738" y="446" width="154" height="48" fill="#eae3d7" stroke="#141210" stroke-width="0.9"/>
+            <line x1="738" y1="464" x2="892" y2="464" stroke="#141210" stroke-width="0.6"/>
+            <text x="746" y="458" font-size="9.5" font-weight="700" fill="#141210">STAY &amp; FIT · BOOTH A</text>
+            <text x="746" y="476" font-size="8.5">SCALE 1:25 · UNIT mm</text>
+            <text x="746" y="488" font-size="8.5" fill="#635c54">REV 2026 · FLOOR PLAN</text>
+          </g>
+
+          <!-- Interactive Spec Hotspots -->
+          <g class="bp-spot active" data-spot="cabinet" transform="translate(545,176)">
+            <circle class="ring" r="15" fill="#d92626" fill-opacity="0.16"/>
+            <circle r="5.5" fill="#d92626" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+          <g class="bp-spot" data-spot="mirror" transform="translate(387,188)">
+            <circle class="ring" r="15" fill="#d92626" fill-opacity="0.14"/>
+            <circle r="5.5" fill="#d92626" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+          <g class="bp-spot" data-spot="terminal" transform="translate(305,273)">
+            <circle class="ring" r="15" fill="#d92626" fill-opacity="0.14"/>
+            <circle r="5.5" fill="#d92626" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+          <g class="bp-spot" data-spot="bench" transform="translate(328,382)">
+            <circle class="ring" r="15" fill="#d92626" fill-opacity="0.14"/>
+            <circle r="5.5" fill="#d92626" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+          <g class="bp-spot" data-spot="door" transform="translate(410,435)">
+            <circle class="ring" r="15" fill="#d92626" fill-opacity="0.14"/>
+            <circle r="5.5" fill="#d92626" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+          <g class="bp-spot" data-spot="corridor" transform="translate(360,112)">
+            <circle class="ring" r="15" fill="#1868c4" fill-opacity="0.18"/>
+            <circle r="5.5" fill="#1868c4" stroke="#faf7f2" stroke-width="1.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bp-readout" aria-live="polite">
+        <div>
+          <b id="bpTitle">양방향 인터록 교환함</b>
+          <span id="bpDesc">손님(앞)과 직원 통로(뒤)를 관통하는 더블 셔터 캐비닛 · 하부 65L 짐 바구니 분리</span>
+        </div>
+        <code id="bpSpec">W 500 × D 380 × H 1,700 mm</code>
+      </div>
     </div>
-    <div class="pf-tabs" role="tablist" aria-label="비교할 장면">
-      <button class="pf-tab" role="tab" aria-selected="true" data-k="A" type="button">외관</button>
-      <button class="pf-tab" role="tab" aria-selected="false" data-k="B" type="button">분해도</button>
-      <button class="pf-tab" role="tab" aria-selected="false" data-k="C" type="button">낮은 시점</button>
-    </div>
-    <div class="pf" id="pf" data-ui>
-      <img class="pf-photo" src="assets/photo_A.jpg" alt="질감을 입힌 부스 외관 이미지" loading="lazy">
-      <img class="pf-model" src="assets/model_A.jpg" alt="같은 시점의 Rhino 모델 렌더" loading="lazy">
-      <span class="pf-tag l">3D MODEL</span><span class="pf-tag r">PHOTO (AI)</span>
-      <input type="range" min="0" max="100" value="50" aria-label="모델과 이미지 비교 위치">
-      <i class="pf-line"></i><i class="pf-knob" aria-hidden="true">↔</i>
-    </div>
-    <div class="pf-note"><span id="pfNote"><b>외관</b> · 맞춰 볼 곳: 문 위 레일과 조명, 손잡이, 오른쪽 QR 리더기의 위치</span>
-      <span>이미지는 AI로 질감을 입힌 것이고, 구조는 모델에 맞춰 두었습니다.</span></div>
+
+    <div class="pf-tabs" hidden></div>
+    <div class="pf" id="pf" hidden></div>
+    <div class="pf-note" hidden></div>
   </div>
 </section>
 
-<!-- 6. DETAILS -->
+<!-- 05. LIVE PRODUCT DEMOS (SMART MIRROR + LIGHTING STUDIO & INTERLOCK MECHANISM) -->
+<section class="eng-section" id="demos">
+  <div class="wrap">
+    <!-- DEMO A: LIVE SMART MIRROR & CRI 90+ LIGHTING -->
+    <div class="eng-head reveal">
+      <div>
+        <div class="sec-kicker"><em>04</em>LIVE INTERACTIVE DEMOS</div>
+        <h2>거울에서 바꾸고,<br>빛까지 맞춥니다.</h2>
+      </div>
+      <p>스마트 거울에서 사이즈를 고르고, 3000K·4000K·5000K 세로 조명과 밝기를 직접 조절해 보세요. 결제와 수령 QR 발급까지 한 자리에서 끝납니다.</p>
+    </div>
+
+    <div class="mirror-card reveal" id="mirrorDemo" data-kelvin="3000" style="--lit-b:1">
+      <div class="mirror-stage direct-mirror" id="mirrorStage">
+        <img class="mirror-room-img" src="assets/video/pov/s4_mirror_v7_first.jpg" alt="1인칭 시점의 Stay &amp; Fit 스마트 거울 정면. 거울 좌우 세로 조명 바, 왼쪽 선반 결제 단말, 오른쪽 오크 교환함이 보인다">
+        <div class="mirror-ambient" aria-hidden="true"></div>
+        <!-- Sub-pixel exact SVG LED overlay matched to 1284x724 s4_mirror_v7_first.jpg -->
+        <svg class="mirror-led-svg" viewBox="0 0 1284 724" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="barBloom" x="-60%" y="-10%" width="220%" height="120%">
+              <feGaussianBlur stdDeviation="11" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="blueBloom" x="-200%" y="-40%" width="500%" height="180%">
+              <feGaussianBlur stdDeviation="9" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Left & Right vertical CRI 90+ LED bars -->
+          <line class="svg-light-bar" x1="269" y1="-8" x2="352" y2="732" stroke-width="20" stroke-linecap="round" filter="url(#barBloom)"/>
+          <line class="svg-light-bar" x1="878" y1="-8" x2="813" y2="732" stroke-width="20" stroke-linecap="round" filter="url(#barBloom)"/>
+          <!-- Right oak cabinet blue arrival LED slot (exact 7.2-deg match: 1021,34 -> 995,232) -->
+          <line class="svg-arrive-led" id="roomArriveLed" x1="1021" y1="34" x2="995" y2="232" stroke-width="11" stroke-linecap="round" filter="url(#blueBloom)"/>
+        </svg>
+        <span class="room-pay-glow" id="roomPayGlow" aria-hidden="true"></span>
+
+        <!-- Authentic Box-Free Stay & Fit OLED Smart Mirror Projection -->
+        <div class="mirror-glass-ui" id="mirrorGlassUi">
+          <div class="glass-header">
+            <strong id="glassHeadline">사이즈를 터치해 주세요</strong>
+            <span id="glassSub">라운드넥 니트 · 현재 착용 M · <em id="hudKelvin">3000K</em></span>
+          </div>
+
+          <!-- Left bare luminous icons (identical to official Stay & Fit mirror UI) -->
+          <div class="glass-rail" role="group" aria-label="거울 기능 버튼">
+            <button type="button" data-gmode="size" class="on">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-2 2h-4z"/></svg>
+              <span>사이즈</span>
+            </button>
+            <button type="button" data-gmode="light">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              <span>조명</span>
+            </button>
+            <button type="button" data-gmode="pay">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></svg>
+              <span>결제</span>
+            </button>
+          </div>
+
+          <!-- Right bare OLED typography size stack (identical to j4_mirror.png) -->
+          <div class="glass-sizes" id="hudFitView" role="group" aria-label="거울 위 사이즈 직접 터치">
+            <button type="button" data-size="S"><b>S</b><small>재고 2</small></button>
+            <button type="button" data-size="M" class="current" aria-pressed="false"><b>M</b><small>착용 중</small></button>
+            <button type="button" data-size="L" class="selected" aria-pressed="true"><b>L</b><small>재고 4</small></button>
+            <button type="button" data-size="XL"><b>XL</b><small>재고 1</small></button>
+          </div>
+
+          <!-- On-Glass Bare Lighting Mode Stack -->
+          <div class="glass-light-overlay" id="hudLightView" hidden>
+            <button type="button" data-k="3000" aria-pressed="true"><b>3000K</b><small>저녁</small></button>
+            <button type="button" data-k="4000" aria-pressed="false"><b>4000K</b><small>주간</small></button>
+            <button type="button" data-k="5000" aria-pressed="false"><b>5000K</b><small>오피스</small></button>
+          </div>
+
+          <!-- On-Glass Instant Pay & Exit Pickup QR Overlay -->
+          <div class="glass-pay-overlay" id="hudPayView" hidden>
+            <span class="pay-ok">결제 완료 · NFC Pay · ₩89,000</span>
+            <div class="hud-qr-box">
+              <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                <rect width="64" height="64" rx="6" fill="#fff"/>
+                <path fill="#111" d="M6 6h18v18H6zm4 4v10h10V10zm2 2h6v6h-6zM40 6h18v18H40zm4 4v10h10V10zm2 2h6v6h-6zM6 40h18v18H6zm4 4v10h10V44zm2 2h6v6h-6zM28 8h4v8h-4zm6 4h4v4h-4zm-6 12h8v4h-8zm12 4h14v4H40zm-12 4h8v8h-8zm12 4h6v6h-6zm10 0h8v4h-8zm-22 10h6v12h-6zm10 2h8v4h-8zm12 0h6v10h-6zm-4 6h4v4h-4z"/>
+              </svg>
+              <div>
+                <small>출구 수령 번호</small>
+                <b class="qr-num">P04</b>
+                <span>카운터에 QR을 보여 주세요</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mirror-console">
+        <div class="console-block">
+          <div class="console-label">
+            <span>01 · 세로 조명 색온도</span>
+            <code id="kelvinReadout">3000K Warm Evening</code>
+          </div>
+          <div class="kelvin-btns" role="group" aria-label="조명 색온도 선택">
+            <button type="button" data-k="3000" aria-pressed="true"><i style="background:#ffd394"></i><b>3000K</b><small>저녁 · 웜톤</small></button>
+            <button type="button" data-k="4000" aria-pressed="false"><i style="background:#fff4e2"></i><b>4000K</b><small>주간 · 자연광</small></button>
+            <button type="button" data-k="5000" aria-pressed="false"><i style="background:#dcecff"></i><b>5000K</b><small>오피스 · 쿨톤</small></button>
+          </div>
+        </div>
+
+        <div class="console-block">
+          <div class="console-label">
+            <span>02 · 조명 밝기 조절</span>
+            <code id="brightReadout">100%</code>
+          </div>
+          <input class="bright-slider" id="brightSlider" type="range" min="45" max="115" value="100" aria-label="피팅룸 조명 밝기">
+        </div>
+
+        <div class="console-block">
+          <div class="console-label">
+            <span>03 · 교체할 사이즈 선택 &amp; 부스 결제</span>
+            <code id="sizeReadout">L 선택됨</code>
+          </div>
+          <div class="size-pills" role="group" aria-label="요청할 사이즈 선택">
+            <button type="button" data-pick="S" aria-pressed="false">S</button>
+            <button type="button" data-pick="L" aria-pressed="true">L</button>
+            <button type="button" data-pick="XL" aria-pressed="false">XL</button>
+          </div>
+          <div class="console-actions">
+            <button type="button" class="mech-btn primary" id="btnRequestSize"><em id="reqSizeLabel" style="font-style:normal">L 사이즈 벽 너머 요청하기</em><span>교환함 연동</span></button>
+            <button type="button" class="mech-btn" id="btnTogglePay">선반 단말 NFC 바로 결제 시연<span>수령 QR P04</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO B: ISOMETRIC INTERLOCK ANATOMY -->
+    <div class="sub-demo-head reveal" id="interlockDemo">
+      <div>
+        <div class="sec-kicker"><em>04-B</em>PRIVACY INTERLOCK MECHANISM</div>
+        <h3>한쪽이 잠겨야 반대쪽이 열립니다.</h3>
+      </div>
+      <span class="sync-badge" id="mechSyncBadge">대기 중 · 거울 요청과 실시간 연동</span>
+    </div>
+
+    <div class="iso-embed-card reveal">
+      <iframe id="isoInterlockFrame" src="assets/interlock_iso.html?v=2" title="양방향 교환함 아이소메트릭 인터록 입체 해부도" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 06. 50s SCENARIO FILM + INTERACTIVE SERVICE BLUEPRINT -->
+<section class="service-section" id="watch">
+  <div class="wrap">
+    <div class="eng-head reveal">
+      <div>
+        <div class="sec-kicker"><em>05</em>SCENARIO FILM &amp; SERVICE FLOW</div>
+        <h2>50초로 보는<br>한 번의 피팅</h2>
+      </div>
+      <p>단계를 누르면 영상이 해당 장면으로 바로 이동하고, 같은 순간 손님(Frontstage)과 직원·시스템(Backstage)이 어떻게 동기화되는지 보여 줍니다.</p>
+    </div>
+
+    <div class="film-shell reveal">
+      <div class="video-frame">
+        <video id="flowVideo" src="assets/video/flow_v8.mp4?v=1213x" poster="assets/img/flow_poster_v7.jpg" controls muted playsinline preload="metadata"></video>
+      </div>
+      <div class="chapters" role="tablist" aria-label="시나리오 단계 이동">
+        <button type="button" role="tab" aria-selected="true"><small>00:00</small><b>01 예약</b></button>
+        <button type="button" role="tab" aria-selected="false"><small>00:08</small><b>02 입장</b></button>
+        <button type="button" role="tab" aria-selected="false"><small>00:16</small><b>03 거울 요청</b></button>
+        <button type="button" role="tab" aria-selected="false"><small>00:25</small><b>04 벽 너머 교환</b></button>
+        <button type="button" role="tab" aria-selected="false"><small>00:36</small><b>05 부스 결제</b></button>
+        <button type="button" role="tab" aria-selected="false"><small>00:43</small><b>06 출구 수령</b></button>
+      </div>
+      <div class="dual-track" aria-live="polite">
+        <div class="dual-col front">
+          <small>FRONTSTAGE · 손님 시선</small>
+          <h4 id="frontTitle">키오스크 태그 스캔으로 피팅 예약</h4>
+          <p id="frontDesc">옷걸이 RFID 태그를 한 번 대면 품목·사이즈가 자동 등록되고 대기열에 접수됩니다.</p>
+        </div>
+        <div class="dual-col back">
+          <small>BACKSTAGE · 직원 · 시스템</small>
+          <h4 id="backTitle">실시간 부스 배정 &amp; 품목 DB 동기화</h4>
+          <p id="backDesc">가용 부스(mmWave 비어 있음 확인)와 고객 휴대폰 알림을 연결하고 착장 품목을 직원 단말에 미리 등록합니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="video-note">AI 생성 영상·이미지(Kling)를 편집한 시나리오 영상입니다. 거울 화면 글자는 직접 합성했습니다.</p>
+  </div>
+</section>
+
+<!-- 07. HARDWARE TOUCHPOINTS & INTERACTIVE CMF CRAFT -->
 <section class="block" id="details">
   <div class="wrap">
     <div class="head reveal">
-
-      <h2>손이 닿는 세 곳</h2>
+      <div class="sec-kicker"><em>06</em>TOUCHPOINTS &amp; CMF CRAFT</div>
+      <h2>손이 닿는 세 곳과<br>소재의 디테일</h2>
     </div>
     <div class="details">
       <article class="detail reveal"><figure><img src="assets/img/detail_cabinet.jpg" alt="양방향 교환함 내부. 걸이봉이 천판에 붙은 두 끝 브래킷에 걸려 있다" loading="lazy"></figure>
         <h3>양방향 교환함</h3><p>옷이 도착하면 교환함 옆 표시등이 파랗게 켜집니다.</p></article>
       <article class="detail reveal"><figure><img src="assets/img/detail_mirror.jpg" alt="스마트 거울에서 L 사이즈를 누르는 손님" loading="lazy"></figure>
-        <h3>스마트 거울</h3><p>거울을 눌러 다른 사이즈를 요청합니다.</p></article>
+        <h3>스마트 거울</h3><p>거울을 눌러 다른 사이즈와 조명을 바로 바꿉니다.</p></article>
       <article class="detail reveal"><figure><img src="assets/img/detail_terminal.jpg" alt="거울 왼쪽 선반 위의 결제 단말" loading="lazy"></figure>
-        <h3>결제 단말</h3><p>거울 왼쪽 선반에서 바로 결제합니다.</p></article>
+        <h3>결제 단말</h3><p>거울 왼쪽 선반에서 바로 결제하고 출구에서 수령합니다.</p></article>
     </div>
-    <div class="materials">
-      <div class="mat reveal"><img src="assets/img/mat_oak.jpg" alt=""><b>오크 무늬목</b><span>Oak veneer</span></div>
-      <div class="mat reveal"><img src="assets/img/mat_fabric.jpg" alt=""><b>패브릭 흡음 패널</b><span>Fabric acoustic panel</span></div>
-      <div class="mat reveal"><img src="assets/img/mat_terrazzo.jpg" alt=""><b>테라조 바닥</b><span>Terrazzo floor</span></div>
-      <div class="mat reveal"><img src="assets/img/mat_steel.jpg" alt=""><b>헤어라인 스테인리스</b><span>Brushed stainless</span></div>
-      <div class="mat reveal"><img src="assets/img/mat_black.jpg" alt=""><b>블랙 분체도장</b><span>Black powder coat</span></div>
-      <div class="mat reveal"><img src="assets/img/mat_blue.jpg" alt=""><b>도착 표시등</b><span>Arrival light</span></div>
+
+    <div class="cmf-explorer reveal">
+      <div class="cmf-swatches" role="tablist" aria-label="재질별 마감 스펙 보기">
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="true"><img src="assets/img/mat_oak.jpg" alt=""><b>오크 무늬목</b><span>Oak veneer</span></button>
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="false"><img src="assets/img/mat_fabric.jpg" alt=""><b>패브릭 흡음 패널</b><span>Acoustic panel</span></button>
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="false"><img src="assets/img/mat_terrazzo.jpg" alt=""><b>테라조 바닥</b><span>Terrazzo floor</span></button>
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="false"><img src="assets/img/mat_steel.jpg" alt=""><b>헤어라인 스테인리스</b><span>Brushed steel</span></button>
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="false"><img src="assets/img/mat_black.jpg" alt=""><b>블랙 분체도장</b><span>Powder coat</span></button>
+        <button type="button" class="cmf-swatch" role="tab" aria-selected="false"><img src="assets/img/mat_blue.jpg" alt=""><b>도착 표시등</b><span>Arrival LED</span></button>
+      </div>
+      <div class="cmf-detail" aria-live="polite">
+        <div><small>SELECTED MATERIAL</small><strong id="cmfName">오크 무늬목 · Oak Veneer</strong></div>
+        <div><small>CRAFT &amp; FUNCTION</small><p id="cmfWhy"></p></div>
+        <div><small>APPLICATION &amp; SPEC</small><code id="cmfSpec"></code></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 7. CLOSING -->
+<!-- CLOSING -->
 <section class="closing">
   <img src="assets/img/closing.jpg?v=1213b" alt="쇼핑백을 들고 걸어가는 손님, 옆에는 피팅룸 부스와 수령 카운터" loading="lazy">
   <div class="copy">
-    <h2>Customers stay.<br><span>Garments move.</span></h2>
-    <p>출구 카운터에서 수령 QR을 보여 주면 직원이 새 옷을 건넵니다.</p>
+    <h2>피팅룸에서 끝나지 않는<br><span>매장 경험.</span></h2>
+    <p>예약·교환·결제·출구 수령까지 하나의 공간 시스템으로 연결했습니다.</p>
   </div>
 </section>
-</main><footer class="credits">
+</main>
+
+<footer class="credits">
   <div class="wrap">
     <details><summary>프로젝트 크레딧과 제작 도구</summary><dl>
       <dt>작업</dt><dd>이민규 · 개인 프로젝트 · 2026</dd>
-      <dt>도구</dt><dd>Rhino · Blender (Cycles) · KeyShot 11 · Python</dd>
+      <dt>도구</dt><dd>Rhino · Blender (Cycles) · KeyShot 11 · Three.js · Python</dd>
       <dt>AI 사용</dt><dd>Claude Code · Codex · Antigravity: 모델링·렌더 보조, UI 합성, 보드·웹사이트 제작<br>
         Gemini · Vizcom: 재질·조명 및 인물·배경 보정<br>
-        Google Flow · Kling 4.0: 수령 장면 제작<br>
-        Kling 4.0: 1인칭 단계별 영상과 50초 흐름 영상 제작<br>
-        Kling Image 4.0: Problem·Concept 장면, 교환함 단면, Final Design 대표·교환함·단말, 결제·수령·마무리 장면, 체험 섹션 1인칭 키오스크·알림·수령 장면 이미지 생성<br>
-        ‘밖에서 보기’ 4·6단계는 3D 모델 렌더를 Kling Image 4.0으로 실사 변환</dd>
+        Google Flow · Kling 4.0: 수령 장면 및 50초 시나리오 영상 제작<br>
+        Kling Image 4.0: Problem·Concept 장면, 교환함 단면, Final Design 대표·교환함·단말, 결제·수령·마무리 장면 생성</dd>
     </dl></details>
     <div class="foot-links">
       <a class="btn ghost" href="index.html">← 이민규 포트폴리오</a>
-      <a class="btn ghost" href="https://www.behance.net/gallery/259240929/STAY-FIT-Fitting-Room-System-for-SPA-Stores" target="_blank" rel="noopener">Behance에서 보기 ↗</a><a class="btn ghost" href="#top">맨 위로 ↑</a>
+      <a class="btn ghost" href="https://www.behance.net/gallery/259240929/STAY-FIT-Fitting-Room-System-for-SPA-Stores" target="_blank" rel="noopener">Behance에서 보기 ↗</a>
+      <a class="btn ghost" href="#top">맨 위로 ↑</a>
     </div>
   </div>
 </footer>
+
 <script src="assets/site.js?v=1211a"></script>
-<script src="assets/callouts.js?v=1213x"></script>
-<script src="assets/simulator.js?v=1213y"></script>
-<script src="assets/room.js"></script>
-<script src="assets/edition.js?v=restore"></script><script src="assets/desktop.js"></script>
+<script src="assets/unfold.js?v=solo2"></script>
+<script src="assets/booth.js?v=pbr2"></script>
+<script src="assets/showcase.js?v=5"></script>
 </body>
 </html>
