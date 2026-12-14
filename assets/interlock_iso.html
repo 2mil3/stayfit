@@ -127,18 +127,18 @@ html,body{overflow:hidden}</style></head><body class="iso" data-theme="light"><m
   background: var(--anatomy-red); border-color: var(--anatomy-red); color: #fff;
 }
 .sf-btn[data-state="ready"][aria-pressed="true"] {
-  background: var(--anatomy-green); border-color: var(--anatomy-green); color: #fff;
+  background: var(--anatomy-blue); border-color: var(--anatomy-blue); color: #fff;
 }
 [data-part="led"][data-on="true"] .iso-top,
 [data-part="led"][data-on="true"] .iso-s0,
 [data-part="led"][data-on="true"] .iso-s1,
 [data-part="led"][data-on="true"] .iso-s2,
 [data-part="led"][data-on="true"] .iso-s3 {
-  fill: var(--anatomy-green) !important;
+  fill: var(--anatomy-blue) !important;
   transition: fill .35s ease;
 }
 [data-part="led"][data-on="true"] .iso-edge {
-  stroke: #1b8a4a !important;
+  stroke: #1d4ed8 !important;
 }
 [data-part="bolt"][data-blocked="true"] .iso-edge {
   stroke: var(--anatomy-red) !important;
@@ -835,64 +835,67 @@ const BOLT_TRAVEL = 9.5;
 
 const S = (paths, style) => solidSvg(paths, style);
 const L = (d, style) => lineSvg(d, style);
-function doorRing(pivot, side, deg) {
-  const a = (deg * Math.PI) / 180;
-  // Local coords: u along door width (0..DOOR_W), v outward thickness (0..DOOR_T)
-  // Closed (a=0): u runs +y, v runs side*x
-  const cs = Math.cos(a), sn = Math.sin(a);
-  const toWorld = (u, v) => {
-    const ux = side * sn, uy = cs;
-    const vx = side * cs, vy = -sn;
-    return [pivot[0] + u * ux + v * vx, pivot[1] + u * uy + v * vy];
-  };
-  return [
-    toWorld(0, 0),
-    toWorld(DOOR_W, 0),
-    toWorld(DOOR_W, DOOR_T),
-    toWorld(0, DOOR_T),
-  ];
-}
-function doorSubBox(pivot, side, deg, u0, u1, v0, v1) {
-  const a = (deg * Math.PI) / 180;
-  const cs = Math.cos(a), sn = Math.sin(a);
-  const toWorld = (u, v) => {
-    const ux = side * sn, uy = cs;
-    const vx = side * cs, vy = -sn;
-    return [pivot[0] + u * ux + v * vx, pivot[1] + u * uy + v * vy];
-  };
+function shutterBox(pivot, side, u0, u1, v0, v1) {
+  const toWorld = (u, v) => [pivot[0] + side * v, pivot[1] + u];
   return [toWorld(u0, v0), toWorld(u1, v0), toWorld(u1, v1), toWorld(u0, v1)];
 }
-function buildDoorSvg(pivot, side, deg, tone = "hi") {
+function buildDoorSvg(pivot, side, openPct, tone = "hi") {
   const out = [];
-  // Door panel slab
-  const ring = doorRing(pivot, side, deg);
-  out.push(S(extrude(ring, DOOR_Z0, DOOR_H, P, { bevel: 0.7 }), {
-    tone,
-    crease: "lo",
-    inner: L(ringSeam(ring, DOOR_Z0 + DOOR_H * 0.5, P), { tone: "faint" }),
-  }));
-  // Top strike receiver lug (aligned directly on y = BOLT_Y = -4 -> u = 17..25 so bolt engages right behind it!)
-  const strike = doorSubBox(pivot, side, deg, 17, 25, -1.6, 1.0);
-  out.push(S(extrude(strike, DOOR_Z0 + DOOR_H - 1.0, 14.5, P, { bevel: 0.3 }), { tone: "mid" }));
-  // Outer vertical brushed-stainless pull handle (2 standoffs + vertical bar)
-  for (const hz of [DOOR_Z0 + 20, DOOR_Z0 + 48]) {
-    const st = doorSubBox(pivot, side, deg, DOOR_W - 7.5, DOOR_W - 5.5, DOOR_T, DOOR_T + 3.2);
-    out.push(S(extrude(st, hz, 2.2, P), { tone: "mid", crease: "none" }));
+  const topZ = DOOR_Z0 + DOOR_H;
+  const maxLift = 64;
+  const lift = Math.max(0, Math.min(100, openPct)) / 100 * maxLift;
+  const curZ0 = DOOR_Z0 + lift;
+
+  // Fixed side guide tracks (vertical shutter channels on both edges)
+  const railW = 2.4;
+  const leftTrack = shutterBox(pivot, side, 0, railW, 0, DOOR_T + 0.8);
+  const rightTrack = shutterBox(pivot, side, DOOR_W - railW, DOOR_W, 0, DOOR_T + 0.8);
+  out.push(S(extrude(leftTrack, DOOR_Z0, DOOR_H, P, { bevel: 0.2 }), { tone: "lo", crease: "none" }));
+
+  // Horizontal oak tambour slats (stacked bottom-to-top from bottom rail up to top header pocket)
+  const bottomBarH = 4.2;
+  const slatU0 = railW - 0.3;
+  const slatU1 = DOOR_W - railW + 0.3;
+  const slatRing = shutterBox(pivot, side, slatU0, slatU1, 0.4, DOOR_T - 0.2);
+
+  // Bottom anodized lift rail + center recessed grip
+  const barRing = shutterBox(pivot, side, slatU0, slatU1, 0.2, DOOR_T + 1.0);
+  out.push(S(extrude(barRing, curZ0, bottomBarH, P, { bevel: 0.35 }), { tone: "mid", crease: "lo" }));
+  const gripRing = shutterBox(pivot, side, DOOR_W * 0.5 - 7.5, DOOR_W * 0.5 + 7.5, DOOR_T + 0.6, DOOR_T + 1.9);
+  out.push(S(extrude(gripRing, curZ0 + 0.9, 2.2, P, { bevel: 0.2 }), { tone: "hi", crease: "none" }));
+
+  // Individual horizontal slats filling curZ0 + bottomBarH .. topZ
+  const slatPitch = 6.2;
+  const slatGap = 0.45;
+  let z = curZ0 + bottomBarH + 0.25;
+  while (z < topZ - 0.8) {
+    const h = Math.min(slatPitch - slatGap, topZ - z);
+    if (h > 1.0) {
+      out.push(S(extrude(slatRing, z, h, P, { bevel: 0.25 }), { tone, crease: "lo" }));
+    }
+    z += slatPitch;
   }
-  const bar = doorSubBox(pivot, side, deg, DOOR_W - 7.6, DOOR_W - 5.4, DOOR_T + 2.6, DOOR_T + 4.4);
-  out.push(S(extrude(bar, DOOR_Z0 + 18, 34, P, { bevel: 0.3 }), { tone: "hi" }));
+
+  // Right vertical guide track (drawn after slats for crisp painter's order on near edge)
+  out.push(S(extrude(rightTrack, DOOR_Z0, DOOR_H, P, { bevel: 0.2 }), { tone: "lo", crease: "none" }));
+
+  // Top strike receiver lug (aligned with interlock bolt at y = BOLT_Y = -4 -> u = 17..25)
+  const strike = shutterBox(pivot, side, 17, 25, -1.6, 1.0);
+  const strikeLift = (openPct / 100) * 3.5;
+  out.push(S(extrude(strike, topZ - 1.0 + strikeLift, 14.5 - strikeLift, P, { bevel: 0.3 }), { tone: "mid" }));
+
   return out.join("");
 }
 
 const STATES = [
-  { id: "staff",   label: "1. 직원 쪽 열림",     staff: 64, guest: 0,  bolt: BOLT_TRAVEL,  led: false, blocked: false,
-    readout: "STAFF OPEN 64° · GUEST LOCKED · LED OFF" },
-  { id: "blocked", label: "2. 손님 문 차단 테스트", staff: 64, guest: 0,  bolt: BOLT_TRAVEL,  led: false, blocked: true,
-    readout: "BLOCKED · BOLT ENGAGED (+110 mm) · CLOSE STAFF FIRST" },
-  { id: "ready",   label: "3. 양쪽 닫힘 · 도착등",  staff: 0,  guest: 0,  bolt: 0,            led: true,  blocked: false,
-    readout: "BOTH CLOSED · ARRIVAL LED ON · GUEST UNLOCKED" },
-  { id: "guest",   label: "4. 피팅룸 쪽 열림",    staff: 0,  guest: 64, bolt: -BOLT_TRAVEL, led: true,  blocked: false,
-    readout: "GUEST OPEN 64° · STAFF LOCKED · LED ON" },
+  { id: "staff",   label: "1. 직원 쪽 열림",     staff: 100, guest: 0,   bolt: BOLT_TRAVEL,  led: false, blocked: false,
+    readout: "STAFF SHUTTER OPEN · GUEST LOCKED · LED OFF" },
+  { id: "blocked", label: "2. 손님 문 차단 테스트", staff: 100, guest: 0,   bolt: BOLT_TRAVEL,  led: false, blocked: true,
+    readout: "BLOCKED · BOLT ENGAGED (+110 mm) · CLOSE STAFF SHUTTER FIRST" },
+  { id: "ready",   label: "3. 양쪽 닫힘 · 도착등",  staff: 0,   guest: 0,   bolt: 0,            led: true,  blocked: false,
+    readout: "BOTH SHUTTERS CLOSED · ARRIVAL LED ON · GUEST UNLOCKED" },
+  { id: "guest",   label: "4. 피팅룸 쪽 열림",    staff: 0,   guest: 100, bolt: -BOLT_TRAVEL, led: true,  blocked: false,
+    readout: "GUEST SHUTTER OPEN · STAFF LOCKED · LED ON" },
 ];
 
 const stage = document.querySelector(".iso-stage");
@@ -906,7 +909,7 @@ const btns = [...document.querySelectorAll(".sf-btn")];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 let modeIdx = 0;
-let staffDeg = 64, guestDeg = 0, boltX = 9.5;
+let staffDeg = 100, guestDeg = 0, boltX = 9.5;
 let blockAge = 99;
 let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idleTimer = 0;
 
@@ -926,23 +929,23 @@ function setMode(idx, fromUser = false) {
 
 function draw() {
   const st = STATES[modeIdx];
-  // Mechanical rattle when testing guest door against engaged bolt pin!
+  // Mechanical vertical rattle when testing guest shutter against engaged bolt pin!
   let guestShow = guestDeg;
   if (st.blocked && !still.matches && blockAge < 0.7) {
-    guestShow = Math.max(0, 4.8 * Math.sin(blockAge * 26) * Math.exp(-blockAge * 4.5));
+    guestShow = Math.max(0, 6.5 * Math.sin(blockAge * 26) * Math.exp(-blockAge * 4.5));
   }
   staffG.innerHTML = buildDoorSvg(STAFF_PIVOT, -1, staffDeg, "mid");
   guestG.innerHTML = buildDoorSvg(GUEST_PIVOT, 1, guestShow, "hi");
   boltG.setAttribute("transform", translateAlong(P, [boltX, 0, 0]));
-  const ledReady = staffDeg < 2 && boltX <= 1.2;
+  const ledReady = staffDeg < 3 && boltX <= 1.2;
   ledG.setAttribute("data-on", String(ledReady));
   boltG.setAttribute("data-blocked", String(st.blocked && blockAge < 1.2));
 
   let txt = st.readout;
   if (!st.blocked) {
-    if (staffDeg > 2) txt = "STAFF OPEN " + Math.round(staffDeg) + "° · GUEST LOCKED · LED OFF";
-    else if (guestDeg > 2) txt = "GUEST OPEN " + Math.round(guestDeg) + "° · STAFF LOCKED · LED ON";
-    else if (ledReady) txt = "BOTH CLOSED · ARRIVAL LED ON · GUEST UNLOCKED";
+    if (staffDeg > 3) txt = "STAFF SHUTTER " + Math.round(staffDeg) + "% · GUEST LOCKED · LED OFF";
+    else if (guestDeg > 3) txt = "GUEST SHUTTER " + Math.round(guestDeg) + "% · STAFF LOCKED · LED ON";
+    else if (ledReady) txt = "BOTH SHUTTERS CLOSED · ARRIVAL LED ON · GUEST UNLOCKED";
   }
   if (readout.textContent !== txt) readout.textContent = txt;
 }
